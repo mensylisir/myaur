@@ -38,7 +38,7 @@
 | appclone-bin | 1.1.2 | https://github.com/mensylisir/appclone | 已推送 AUR（2026-11-17） |
 | dumate-app-bin | 1.0.92 | https://www.dumate.cn/ | 已推送 AUR（2026-11-14，x86_64；官方 deb 重打包，版本化 URL；与 AUR 已有 dumate-bin 功能相同） |
 | monkeyai-bin | 26.1127.2 | https://work.baizhi.cloud/ | 已推送 AUR（2026-11-29 新增；百智办公 / MonkeyAI 官方 Linux deb 重打包；x86_64 已构建冒烟，aarch64 未实测；应用自带 Electron 44.1.1 与 Linux 运行时，无 Wine） |
-| loomy-app-bin | 0.9.39 | https://loomy.xunfei.cn/ | 已构建，待推送（2026-11-29 新增；讯飞 Loomy Linux 客户端 deb 重打包，取源为第三方镜像、来源不可验证；x86_64 已用 ELECTRON_RUN_AS_NODE 验证二进制可运行、未做 GUI 启动测试，aarch64 仅校验 sha256；自带 Electron 42.3.0，无 Wine、不依赖系统 electron/nodejs；未跑 namcap / clean chroot） |
+| loomy-app-bin | 0.9.39 | https://loomy.xunfei.cn/ | 已推送 AUR（2026-11-29 新增；讯飞 Loomy Linux 客户端 deb 重打包，取源为第三方镜像、来源不可验证；x86_64 已用 ELECTRON_RUN_AS_NODE 验证二进制可运行、未做 GUI 启动测试，aarch64 仅校验 sha256；自带 Electron 42.3.0，无 Wine、不依赖系统 electron/nodejs；未跑 namcap / clean chroot） |
 
 ## 打赏
 
