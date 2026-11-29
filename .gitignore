@@ -101,3 +101,6 @@ __pycache__/
 
 # 百智办公 / MonkeyAI 官方 deb
 /monkeyai-bin/*.deb
+
+# Loomy（讯飞）Linux deb
+/loomy-app-bin/*.deb

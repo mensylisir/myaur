@@ -185,6 +185,23 @@ def probe_catpaw(domain: str, _current: str) -> Probe:
     )
 
 
+def probe_loomy(_current: str) -> Probe:
+    """Loomy answers with a redirect to the current Windows installer.
+
+    The desktop download API is the only public release signal: the download
+    page is JavaScript-driven and the site has no Linux download at all.  The
+    redirect target carries the version in its file name, e.g.
+    ``Loomy-Setup-0.9.39.exe``.  This tracks the Windows build as a proxy; the
+    Linux deb comes from a third-party mirror and may lag behind it.
+    """
+    url = "https://loomy.xunfei.cn/api/download?platform=win"
+    req = urllib.request.Request(url, headers={"User-Agent": UA}, method="HEAD")
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+        final = resp.geturl()
+    match = re.search(r"Loomy-Setup-([0-9.]+)\.exe", final)
+    return Probe(version=match.group(1) if match else None, url=final)
+
+
 def probe_electron_yml(url: str) -> Probe:
     """Read an electron-builder feed (``latest.yml`` / ``latest-linux.yml``).
 
@@ -568,6 +585,7 @@ PRODUCTS: tuple[tuple[str, str, Any], ...] = (
     ("monkeyai-bin", "百智办公（MonkeyAI）",
      lambda _cur: probe_electron_yml(
          "https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/x64/latest-linux.yml")),
+    ("loomy-app-bin", "Loomy（讯飞）", probe_loomy),
     ("trae-ide", "Trae IDE 国际版",
      lambda _cur: probe_trae("https://icube-normal.traeapi.us/icube/api/v1/native/version/trae/latest")),
     ("trae-cn-ide", "Trae IDE 国内版",
