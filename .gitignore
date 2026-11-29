@@ -98,3 +98,7 @@ __pycache__/
 /minimax-code-cn-bin/*.zip
 /minimax-code-cn-bin/*.tgz
 /minimax-code-cn-bin/*.tar.gz
+
+# 百智办公 / MonkeyAI 官方 deb 与更新清单
+/monkeyai-bin/*.deb
+/monkeyai-bin/latest-linux.yml

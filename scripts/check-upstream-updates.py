@@ -565,6 +565,9 @@ PRODUCTS: tuple[tuple[str, str, Any], ...] = (
      lambda _cur: probe_kilo()),
     ("claudemom", "ClaudeMom",
      lambda _cur: probe_github_tags("BigPizzaV3/ClaudeMom")),
+    ("monkeyai-bin", "百智办公（MonkeyAI）",
+     lambda _cur: probe_electron_yml(
+         "https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/x64/latest-linux.yml")),
     ("trae-ide", "Trae IDE 国际版",
      lambda _cur: probe_trae("https://icube-normal.traeapi.us/icube/api/v1/native/version/trae/latest")),
     ("trae-cn-ide", "Trae IDE 国内版",
