@@ -37,7 +37,7 @@
 | minimax-code-cn-bin | 3.1.19 | https://code.minimax.cn/ | 已推送 AUR（2026-11-28 pkgrel 2，x86_64；命令 minimax-code-cn，baseUrl agent.minimax.cn，注册 minimax-cn 深链，托盘菜单可退出；新增断言：安装包 .env.local 必须指向 agent.minimax.cn，上游换通道会直接构建失败） |
 | appclone-bin | 1.1.2 | https://github.com/mensylisir/appclone | 已推送 AUR（2026-11-17） |
 | dumate-app-bin | 1.0.92 | https://www.dumate.cn/ | 已推送 AUR（2026-11-14，x86_64；官方 deb 重打包，版本化 URL；与 AUR 已有 dumate-bin 功能相同） |
-| monkeyai-bin | 26.1127.2 | https://work.baizhi.cloud/ | 已构建，待推送（2026-11-29 新增；百智办公 / MonkeyAI 官方 Linux deb 重打包；x86_64 已构建冒烟，aarch64 未实测；应用自带 Electron 44.1.1 与 Linux 运行时，无 Wine） |
+| monkeyai-bin | 26.1127.2 | https://work.baizhi.cloud/ | 已推送 AUR（2026-11-29 新增；百智办公 / MonkeyAI 官方 Linux deb 重打包；x86_64 已构建冒烟，aarch64 未实测；应用自带 Electron 44.1.1 与 Linux 运行时，无 Wine） |
 
 ## 打赏
 
