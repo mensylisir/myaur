@@ -287,6 +287,9 @@ def probe_qoderwake(url: str) -> Probe:
     version = data.get("latest")
     if not isinstance(version, str) or not version:
         raise ValueError("manifest has no string 'latest' version")
+    # Upstream writes "1.2.27-cn"; pkgver uses "_cn" because '-' is not allowed.
+    if version.endswith("-cn"):
+        version = version[: -len("-cn")] + "_cn"
     files = data.get("files")
     if not isinstance(files, list):
         raise ValueError("manifest has no 'files' list")
@@ -716,6 +719,10 @@ def main() -> int:
                 pinned = pkgvar(pkg, variable)
                 latest = components.get(key)
                 if pinned and latest and comparable(str(latest)) != comparable(pinned):
+                    # npm dist-tags can move backwards (latest -> an older
+                    # build); that is a re-pointed tag, not an upgrade.
+                    if version_key(str(latest)) < version_key(pinned):
+                        continue
                     diffs.append(f"{variable} {pinned} -> {latest}")
             if diffs:
                 row["component_updates"] = diffs
