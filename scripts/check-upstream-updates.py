@@ -45,13 +45,12 @@ MAIL_TO_DEFAULT = "710080675@qq.com"
 # Inno/RPM lead: the 66-byte name field starts at offset 10.
 RPM_LEAD_NAME = slice(10, 76)
 
-# MiMo publishes a versionless "latest" deb, so the version lives in its
-# Debian control archive rather than in the file name or headers.
-MIMO_DEB_LATEST = (
-    "https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktop/XiaomiMiMo-latest-x64.deb"
-)
-MIMO_AI_DEB_LATEST = (
-    "https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktopai/XiaomiMiMo-AI-latest-x64.deb"
+# MiMo's "latest" deb aliases lag behind releases (and are not even updated for
+# every build), but each channel publishes a manifest.json that lists the
+# versioned artifacts per platform together with their sha256.  The Linux deb
+# entry (``linux-x64-deb``) is the artifact these packages track.
+MIMO_MANIFEST = (
+    "https://mimocode-cdn.xiaomimimo.com/mimocode/{channel}/manifest.json"
 )
 # ZCode has neither an update manifest nor a versionless deb: its download
 # pages link the current versioned Linux deb directly.
@@ -404,14 +403,28 @@ def ar_members(raw: bytes) -> list[tuple[str, bytes, int]]:
     return members
 
 
+def probe_mimo_manifest(channel: str) -> Probe:
+    """Read the Linux deb entry from MiMo's per-channel release manifest.
+
+    The versionless "latest" aliases are not reliable: they can stay on an old
+    build while newer versioned files are already published.  manifest.json is
+    the file the app itself ships for choosing a build, and it carries the
+    version, download URL and sha256 for every platform.
+    """
+    data = http_json(MIMO_MANIFEST.format(channel=channel))
+    platforms = data.get("platforms") or {}
+    entry = platforms.get("linux-x64-deb") or {}
+    return Probe(version=entry.get("version"), url=entry.get("url"),
+                 checksum=entry.get("sha256hash"))
+
+
 def probe_deb_control(url: str) -> Probe:
     """Read the version from the control archive of a Debian package.
 
-    Used for products that publish a versionless "latest" deb (MiMo) or whose
-    version only exists in the package metadata (ZCode's download page links
-    ``ZCode-<version>-linux-x64.deb`` but the Debian revision lives in the
-    control archive). A single 2 MiB range request replaces downloading the
-    whole package.
+    Used for products whose version only exists in the package metadata
+    (ZCode's download page links ``ZCode-<version>-linux-x64.deb`` but the
+    Debian revision lives in the control archive). A single 2 MiB range
+    request replaces downloading the whole package.
     """
     raw = http(url, {"Range": "bytes=0-2097151"}, limit=2 * 1024 * 1024)
     control = None
@@ -565,9 +578,9 @@ PRODUCTS: tuple[tuple[str, str, Any], ...] = (
      lambda _cur: probe_qoderwake(
          "https://ide.qoder.com.cn/qoderwake-cn/channels/manifest.json")),
     ("mimo-desktop-bin", "Xiaomi MiMo 桌面版",
-     lambda _cur: probe_deb_control(MIMO_DEB_LATEST)),
+     lambda _cur: probe_mimo_manifest("mimodesktop")),
     ("mimo-desktop-intl-bin", "Xiaomi MiMo 海外版",
-     lambda _cur: probe_deb_control(MIMO_AI_DEB_LATEST)),
+     lambda _cur: probe_mimo_manifest("mimodesktopai")),
     ("zcode-intl-bin", "ZCode 国际版",
      lambda _cur: probe_zcode_deb(ZCODE_DOWNLOAD_PAGE)),
     ("zcode-cn-bin", "ZCode 国内版（BigModel）",

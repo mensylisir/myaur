@@ -6,38 +6,38 @@
 
 | 包名 | 版本 | 上游 | 状态 |
 |---|---|---|---|
-| qoder-agent | 0.5.21 | https://qoder.com/ | 已推送 AUR（2026-11-28 升级；保留 preload 修复：移除 argv 中 --require/--app、保留 realpathSync.native） |
-| qoder-cn-agent | 0.5.21 | https://qoder.cn | 已推送 AUR（2026-11-28 升级；保留 preload 修复；上游 CN 图标自带折角标记，不额外加角标） |
-| qoder-ide | 1.42.1 | https://qoder.com/ | 已推送 AUR（2026-11-28 升级；pkgrel 重置为 1，连同 preload / `--app` argv 修复一并发布；探测接口 CDN 节点滞后时以 `release/latest` RPM 的 NEVRA 为准） |
-| qoder-cn-ide | 1.42.1 | https://qoder.cn | 已推送 AUR（2026-11-28 升级；pkgrel 重置为 1，连同 preload / `--app` argv 修复一并发布） |
-| qoderwake-bin | 1.2.27 | https://qoder.com/ | 已推送 AUR（2026-11-28 pkgrel 2：区域断言此前只有函数定义未调用，已挂到 prepare，串区会直接构建失败；产物中确认 region 常量为 global；保留 INTL 角标） |
-| qoderwake-cn-bin | 1.2.27_cn | https://qoder.cn | 已推送 AUR（2026-11-28 pkgrel 2：区域断言此前只有函数定义未调用，已挂到 prepare，串区会直接构建失败；产物中确认 region 常量为 cn；保留 CN 角标） |
-| mimo-desktop-bin | 26.1120.201429 | https://mimo.xiaomimimo.com/desktop/ | 已推送 AUR（2026-11-20 升级；国内版圆形 CN 角标；上游图标改为 512px，按新尺寸派生多尺寸） |
-| mimo-desktop-intl-bin | 26.1120.201429 | https://mimo-ai.xiaomimimo.com/desktop/ | 已推送 AUR（2026-11-20 升级，x86_64；官方海外 Linux deb 重打包，国际版圆形 INTL 角标，可与国内版并存） |
-| zcode-intl-bin | 4.0.0_10870 | https://zcode.z.ai/ | 已推送 AUR（2026-11-24 pkgrel 2：asar 只保留 Z.ai 全球登录源，锁定国际账号；INTL 角标；语言跟随系统） |
-| zcode-cn-bin | 4.0.0_10870 | https://zcode.z.ai/cn | 已推送 AUR（2026-11-24 pkgrel 5：asar 只保留 BigModel 登录源，锁定国内智谱账号；CN 角标；语言跟随系统） |
-| zcode-zai-cn-bin | 4.0.0_10870 | https://zcode.z.ai/cn | 已推送 AUR（2026-11-24 新增：asar 只保留 Z.ai (CN) 登录源，锁定国内 Z.ai 账号；ZCN 角标；独立 /opt 与数据目录） |
-| gw2api-bin | 4.33.0 | https://github.com/zexadev/gemini-web2api-go | 已推送 AUR（2026-11-26 升级；打包方式不变） |
+| qoder-agent | 0.6.1 | https://qoder.com/ | 已推送 AUR（2026-12-02 升级；preload 依赖符号与 0.5.21 一致；新增 desktop Exec、asar 版本与 pkgver 一致性断言） |
+| qoder-cn-agent | 0.6.1 | https://qoder.cn | 已推送 AUR（2026-12-02 升级；preload 与断言同国际版；上游 CN 图标自带折角标记，不额外加角标） |
+| qoder-ide | 1.42.2 | https://qoder.com/ | 已推送 AUR（2026-12-02 升级；新增 featureFlags 单版本条目与 pkgver 一致性断言；win32/darwin 清理已成空操作；探测以 `release/latest` RPM 的 NEVRA 为准） |
+| qoder-cn-ide | 1.42.2 | https://qoder.cn | 已推送 AUR（2026-12-02 升级；断言同国际版；删除平台目录的 `*arm*` 收紧为 `*arm64*`，不再误删 node_modules/@arms） |
+| qoderwake-bin | 1.2.28 | https://qoder.com/ | 已推送 AUR（2026-12-02 升级；区域断言在 x86_64/aarch64 产物中均 1 命中，region 为 global；保留 INTL 角标） |
+| qoderwake-cn-bin | 1.2.28_cn | https://qoder.cn | 已推送 AUR（2026-12-02 升级；区域断言双架构均 1 命中，region 为 cn；保留 CN 角标） |
+| mimo-desktop-bin | 26.1201.11135 | https://mimo.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级；探测与文件名改以官方 manifest 的 `linux-x64-deb` 条目为准，文件名必带 `.10001` 构建号；新增 control Version 与载荷路径断言；envguard 降级为兜底） |
+| mimo-desktop-intl-bin | 26.1201.11135 | https://mimo-ai.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级，x86_64；manifest 的 `mimodesktopai` 渠道 + `.10001` 文件名；INTL 角标，可与国内版并存） |
+| zcode-intl-bin | 4.1.2_11125 | https://zcode.z.ai/ | 已推送 AUR（2026-12-02 升级：asar 只保留 Z.ai 全球登录源；INTL 角标；语言跟随系统） |
+| zcode-cn-bin | 4.1.2_11125 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-02 升级：asar 只保留 BigModel 登录源；CN 角标；语言跟随系统） |
+| zcode-zai-cn-bin | 4.1.2_11125 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-02 升级：asar 只保留 Z.ai (CN) 登录源；ZCN 角标；独立 /opt 与数据目录） |
+| gw2api-bin | 4.33.1 | https://github.com/zexadev/gemini-web2api-go | 已推送 AUR（2026-12-02 升级；打包方式不变） |
 | apifox-appimage-bin | 2.8.55 | https://apifox.com/ | 已推送 AUR（2026-11-18；官方 Linux AppImage 重打包，自带 Electron 37。AUR 的 `apifox-bin` 归他人所有，故用此名） |
 | kilo-desktop-bin | 1.0.0.20261117 | https://kilo.ai | 已推送 AUR（2026-11-19；Anaconda Kilo Desktop 官方 deb 重打包，pkgver 追加 deb 构建日期） |
 | claudemom | 0.1.14 | https://github.com/BigPizzaV3/ClaudeMom | 已推送 AUR（2026-11-24 升级；保留 launcher 路径、sherpa-onnx 1.13.8 静态库与 zstd/ring/sqlite3 链接参数） |
 | catpaw-cn | 2026.1030.1130 | https://s3plus.meituan.net/catpaw-external-resources/ide/win32-x64/stable/ | 已推送 AUR（2026-11-09） |
 | catpaw | 2026.1111.1938 | https://s3-fra01-eu.mykeeta.net/catpaw-overseas/ide/win32-x64/stable/ | 已推送 AUR（2026-11-12，pkgrel 1） |
 | trae-ide | 2.3.106769 | https://www.trae.cn/ | 已推送 AUR（2026-11-26 升级；保留国际版圆形 INTL 角标；补 x-scheme-handler/trae 深链声明） |
-| trae-cn-ide | 2.3.108162 | https://www.trae.cn/ | 已推送 AUR（2026-11-26 升级；保留 x86_64 归档、CN 角标与 trae-cn 深链声明） |
+| trae-cn-ide | 2.3.110868 | https://www.trae.cn/ | 已推送 AUR（2026-12-02 升级；保留 x86_64 归档、CN 角标、floatingChat 防护与 trae-cn 深链声明） |
 | workbuddy-agent | 5.11.3.43806934_ecace0f7 | https://www.workbuddy.cn/app | 已推送 AUR（2026-11-26：Windows payload 未变，deb 运行时升至 5.11.6、sandbox 5.13.3；Wayland 下预置空快捷键避免 Add Keyboard Shortcuts 弹窗，并带 GPU/Wayland IME 启动参数） |
 | workbuddy-intl-agent | 5.11.7.44923190_525fde10 | https://www.workbuddy.ai | 已推送 AUR（2026-11-28 pkgrel 2：Windows payload 5.11.7，deb 运行时 5.11.6、sandbox 5.13.3；shadow asar 装配；IM 后端补丁的幂等判断收紧为只认后端工厂内的 linux 分支，避免上游出现同名字符串时误跳过；保留 Wayland 快捷键防护、GPU/IME 启动参数与 workbuddy-ai 深链） |
 | kimi-work-bin | 3.2.29 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-11-28 pkgrel 2，x86_64；启动命令 kimi-work；daimon 去 devDependencies 现带前置/后置断言，格式变动会直接构建失败）；LEGACY：不锁定区域，建议改用 kimi-work-intl-bin / kimi-work-cn-bin |
-| minimax-code-bin | 0.8.0 | https://agent.minimax.cn/download | 已推送 AUR（2026-11-28 升级，x86_64） |
+| minimax-code-bin | 0.8.1 | https://agent.minimax.cn/download | 已推送 AUR（2026-12-02 升级，x86_64；cua-driver 同步上游升至 0.47.9，computer-use 删除路径随之更新） |
 | kimi-code-intl-bin | 1.5.1 | https://code.kimi.ai/ | 已推送 AUR（2026-11-28 升级；x86_64；命令 kimi-code，区域固定 global，Wayland 下禁用全局快捷键 portal 避免弹窗；与国内版 deb 字节相同，按同一 sha256 校验） |
 | kimi-code-cn-bin | 1.5.1 | https://code.kimi.com/ | 已推送 AUR（2026-11-28 升级；x86_64；命令 kimi-code-cn，区域固定 mainland-cn，Wayland 下禁用全局快捷键 portal 避免弹窗） |
 | kimi-work-intl-bin | 3.2.29 | https://www.kimi.ai/products/kimi-work | 已推送 AUR（2026-11-28 pkgrel 2：字符串表 id 变更已适配（manual/lastEffective 15466/6565、resourcesPath 21706、appId/.desktop 6775/7472），并新增设备/账号区域 getter 固定——登录页与认证 URL 不再被系统区域带偏；区域固定 overseas，默认关闭 launcher 快捷键） |
 | kimi-work-cn-bin | 3.2.29 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-11-28 pkgrel 2：字符串表 id 变更已适配（manual/lastEffective 15466/6565、resourcesPath 21706、appId/.desktop 6775/7472），并新增设备/账号区域 getter 固定——登录页与认证 URL 不再被系统区域带偏；区域固定 china，默认关闭 launcher 快捷键） |
-| minimax-code-intl-bin | 3.1.19 | https://code.minimax.io/ | 已推送 AUR（2026-11-28 pkgrel 2，x86_64；命令 minimax-code，baseUrl agent.minimax.io，注册 minimax 深链，托盘菜单可退出；区域改写后校验 .env.local 必须指向 agent.minimax.io；7z 解包前显式建输出目录） |
-| minimax-code-cn-bin | 3.1.19 | https://code.minimax.cn/ | 已推送 AUR（2026-11-28 pkgrel 2，x86_64；命令 minimax-code-cn，baseUrl agent.minimax.cn，注册 minimax-cn 深链，托盘菜单可退出；新增断言：安装包 .env.local 必须指向 agent.minimax.cn，上游换通道会直接构建失败） |
+| minimax-code-intl-bin | 3.1.21 | https://code.minimax.io/ | 已推送 AUR（2026-12-02 升级，x86_64；区域改写后 .env.local 必须指向 agent.minimax.io；cua-driver 升到 0.47.9；移除已无引用的 node-screenshots 源） |
+| minimax-code-cn-bin | 3.1.21 | https://code.minimax.cn/ | 已推送 AUR（2026-12-02 升级，x86_64；断言安装包 .env.local 必须指向 agent.minimax.cn；cua-driver 升到 0.47.9；移除已无引用的 node-screenshots 源） |
 | appclone-bin | 1.1.2 | https://github.com/mensylisir/appclone | 已推送 AUR（2026-11-17） |
 | dumate-app-bin | 1.0.92 | https://www.dumate.cn/ | 已推送 AUR（2026-11-14，x86_64；官方 deb 重打包，版本化 URL；与 AUR 已有 dumate-bin 功能相同） |
-| monkeyai-bin | 26.1127.2 | https://work.baizhi.cloud/ | 已推送 AUR（2026-11-29 新增；百智办公 / MonkeyAI 官方 Linux deb 重打包；x86_64 已构建冒烟，aarch64 未实测；应用自带 Electron 44.1.1 与 Linux 运行时，无 Wine） |
+| monkeyai-bin | 26.1201.1 | https://work.baizhi.cloud/ | 已推送 AUR（2026-12-02 升级；百智办公 / MonkeyAI 官方 Linux deb 重打包；x86_64 已构建冒烟，aarch64 未实测；应用自带 Electron 与 Linux 运行时，无 Wine） |
 | loomy-app-bin | 0.9.39 | https://loomy.xunfei.cn/ | 已推送 AUR（2026-11-29 新增；讯飞 Loomy Linux 客户端 deb 重打包，取源为第三方镜像、来源不可验证；x86_64 已用 ELECTRON_RUN_AS_NODE 验证二进制可运行、未做 GUI 启动测试，aarch64 仅校验 sha256；自带 Electron 42.3.0，无 Wine、不依赖系统 electron/nodejs；未跑 namcap / clean chroot） |
 
 ## 打赏
@@ -78,8 +78,8 @@ SMTP_PASS=<QQ 邮箱授权码> python3 scripts/check-upstream-updates.py --mail
 | qoder-ide | `center.qoder.sh` 更新接口（多次取样取最新，CDN 节点滞后时回退到 `release/latest` RPM 的 NEVRA） |
 | qoder-cn-ide | RPM lead 的 NEVRA（HTTP Range 只取前 96 字节） |
 | qoderwake-bin / qoderwake-cn-bin | 官方 channel `manifest.json` 的 `latest` 与 Linux amd64 归档 sha256 |
-| mimo-desktop-bin | 官方 `latest` deb 的 control 归档（HTTP Range 取前 2 MiB，读 `Version`） |
-| mimo-desktop-intl-bin | 同上，取海外 `mimodesktopai` 通道 |
+| mimo-desktop-bin | 官方 `mimodesktop` 渠道 `manifest.json` 的 `platforms["linux-x64-deb"]`（版本、URL、sha256；`latest` 别名会滞后，不可用） |
+| mimo-desktop-intl-bin | 同上，取 `mimodesktopai` 渠道 |
 | zcode-intl-bin / zcode-cn-bin / zcode-zai-cn-bin | 官方下载页的 linux-x64 deb 链接，再读 control 归档的 `Version`（含 Debian revision） |
 | gw2api-bin | GitHub Releases API |
 | apifox-appimage-bin | 官方 `download/latest.yml`（与 Linux AppImage 同一发布版本） |
