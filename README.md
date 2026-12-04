@@ -6,18 +6,18 @@
 
 | 包名 | 版本 | 上游 | 状态 |
 |---|---|---|---|
-| qoder-agent | 0.6.1 | https://qoder.com/ | 已推送 AUR（2026-12-02 升级；preload 依赖符号与 0.5.21 一致；新增 desktop Exec、asar 版本与 pkgver 一致性断言） |
-| qoder-cn-agent | 0.6.1 | https://qoder.cn | 已推送 AUR（2026-12-02 升级；preload 与断言同国际版；上游 CN 图标自带折角标记，不额外加角标） |
-| qoder-ide | 1.42.2 | https://qoder.com/ | 已推送 AUR（2026-12-02 升级；新增 featureFlags 单版本条目与 pkgver 一致性断言；win32/darwin 清理已成空操作；探测以 `release/latest` RPM 的 NEVRA 为准） |
-| qoder-cn-ide | 1.42.2 | https://qoder.cn | 已推送 AUR（2026-12-02 升级；断言同国际版；删除平台目录的 `*arm*` 收紧为 `*arm64*`，不再误删 node_modules/@arms） |
-| qoderwake-bin | 1.2.28 | https://qoder.com/ | 已推送 AUR（2026-12-02 升级；区域断言在 x86_64/aarch64 产物中均 1 命中，region 为 global；保留 INTL 角标） |
-| qoderwake-cn-bin | 1.2.28_cn | https://qoder.cn | 已推送 AUR（2026-12-02 升级；区域断言双架构均 1 命中，region 为 cn；保留 CN 角标） |
+| qoder-agent | 0.6.2 | https://qoder.com/ | 已推送 AUR（2026-12-04 升级；Electron 43、asar package.json 版本与 desktop Exec 断言通过；sharp-libvips 仍为 8.17.3） |
+| qoder-cn-agent | 0.6.2 | https://qoder.cn | 已推送 AUR（2026-12-04 升级；断言同国际版；上游 CN 图标自带折角标记，不额外加角标） |
+| qoder-ide | 1.43.0 | https://qoder.com/ | 已推送 AUR（2026-12-04 升级；Electron 42；featureFlags 仍为单 version 条目且等于 pkgver；探测以 `release/latest` RPM 的 NEVRA 为准） |
+| qoder-cn-ide | 1.43.0 | https://qoder.cn | 已推送 AUR（2026-12-04 升级；断言同国际版；包内 name 仍为 QoderCN、desktopName 为 qoder-cn-ide.desktop） |
+| qoderwake-bin | 1.2.29 | https://qoder.com/ | 已推送 AUR（2026-12-04 升级；区域断言 x86_64/aarch64 均 1 命中，region 为 global；保留 INTL 角标） |
+| qoderwake-cn-bin | 1.2.29_cn | https://qoder.cn | 已推送 AUR（2026-12-04 升级；区域断言双架构均 1 命中，region 为 cn；保留 CN 角标） |
 | mimo-desktop-bin | 26.1201.11135 | https://mimo.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级；探测与文件名改以官方 manifest 的 `linux-x64-deb` 条目为准，文件名必带 `.10001` 构建号；新增 control Version 与载荷路径断言；envguard 降级为兜底） |
 | mimo-desktop-intl-bin | 26.1201.11135 | https://mimo-ai.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级，x86_64；manifest 的 `mimodesktopai` 渠道 + `.10001` 文件名；INTL 角标，可与国内版并存） |
 | zcode-intl-bin | 4.1.2_11125 | https://zcode.z.ai/ | 已推送 AUR（2026-12-02 升级：asar 只保留 Z.ai 全球登录源；INTL 角标；语言跟随系统） |
 | zcode-cn-bin | 4.1.2_11125 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-02 升级：asar 只保留 BigModel 登录源；CN 角标；语言跟随系统） |
 | zcode-zai-cn-bin | 4.1.2_11125 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-02 升级：asar 只保留 Z.ai (CN) 登录源；ZCN 角标；独立 /opt 与数据目录） |
-| gw2api-bin | 4.33.1 | https://github.com/zexadev/gemini-web2api-go | 已推送 AUR（2026-12-02 升级；打包方式不变） |
+| gw2api-bin | 4.34.1 | https://github.com/zexadev/gemini-web2api-go | 已推送 AUR（2026-12-04 升级；打包方式不变） |
 | apifox-appimage-bin | 2.8.55 | https://apifox.com/ | 已推送 AUR（2026-11-18；官方 Linux AppImage 重打包，自带 Electron 37。AUR 的 `apifox-bin` 归他人所有，故用此名） |
 | kilo-desktop-bin | 1.0.0.20261117 | https://kilo.ai | 已推送 AUR（2026-11-19；Anaconda Kilo Desktop 官方 deb 重打包，pkgver 追加 deb 构建日期） |
 | claudemom | 0.1.14 | https://github.com/BigPizzaV3/ClaudeMom | 已推送 AUR（2026-11-24 升级；保留 launcher 路径、sherpa-onnx 1.13.8 静态库与 zstd/ring/sqlite3 链接参数） |
@@ -37,7 +37,7 @@
 | minimax-code-cn-bin | 3.1.21 | https://code.minimax.cn/ | 已推送 AUR（2026-12-02 升级，x86_64；断言安装包 .env.local 必须指向 agent.minimax.cn；cua-driver 升到 0.47.9；移除已无引用的 node-screenshots 源） |
 | appclone-bin | 1.1.2 | https://github.com/mensylisir/appclone | 已推送 AUR（2026-11-17） |
 | dumate-app-bin | 1.0.92 | https://www.dumate.cn/ | 已推送 AUR（2026-11-14，x86_64；官方 deb 重打包，版本化 URL；与 AUR 已有 dumate-bin 功能相同） |
-| monkeyai-bin | 26.1201.1 | https://work.baizhi.cloud/ | 已推送 AUR（2026-12-02 升级；百智办公 / MonkeyAI 官方 Linux deb 重打包；x86_64 已构建冒烟，aarch64 未实测；应用自带 Electron 与 Linux 运行时，无 Wine） |
+| monkeyai-bin | 26.1203.1 | https://work.baizhi.cloud/ | 已推送 AUR（2026-12-04 升级；百智办公 / MonkeyAI 官方 Linux deb 重打包；deb control 版本与 pkgver 一致，中文名文件按 C.UTF-8 解包完整；x86_64 已构建复核，aarch64 仅校验 sha256） |
 | loomy-app-bin | 0.9.39 | https://loomy.xunfei.cn/ | 已推送 AUR（2026-11-29 新增；讯飞 Loomy Linux 客户端 deb 重打包，取源为第三方镜像、来源不可验证；x86_64 已用 ELECTRON_RUN_AS_NODE 验证二进制可运行、未做 GUI 启动测试，aarch64 仅校验 sha256；自带 Electron 42.3.0，无 Wine、不依赖系统 electron/nodejs；未跑 namcap / clean chroot） |
 
 ## 打赏
