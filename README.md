@@ -25,8 +25,8 @@
 | catpaw | 2026.1111.1938 | https://s3-fra01-eu.mykeeta.net/catpaw-overseas/ide/win32-x64/stable/ | 已推送 AUR（2026-11-12，pkgrel 1） |
 | trae-ide | 2.3.106769 | https://www.trae.cn/ | 已推送 AUR（2026-11-26 升级；保留国际版圆形 INTL 角标；补 x-scheme-handler/trae 深链声明） |
 | trae-cn-ide | 2.3.110868 | https://www.trae.cn/ | 已推送 AUR（2026-12-02 升级；保留 x86_64 归档、CN 角标、floatingChat 防护与 trae-cn 深链声明） |
-| workbuddy-agent | 5.11.3.43806934_ecace0f7 | https://www.workbuddy.cn/app | 已推送 AUR（2026-11-26：Windows payload 未变，deb 运行时升至 5.11.6、sandbox 5.13.3；Wayland 下预置空快捷键避免 Add Keyboard Shortcuts 弹窗，并带 GPU/Wayland IME 启动参数） |
-| workbuddy-intl-agent | 5.11.7.44923190_525fde10 | https://www.workbuddy.ai | 已推送 AUR（2026-11-28 pkgrel 2：Windows payload 5.11.7，deb 运行时 5.11.6、sandbox 5.13.3；shadow asar 装配；IM 后端补丁的幂等判断收紧为只认后端工厂内的 linux 分支，避免上游出现同名字符串时误跳过；保留 Wayland 快捷键防护、GPU/IME 启动参数与 workbuddy-ai 深链） |
+| workbuddy-agent | 5.12.3.45538627_ecf7b820 | https://www.workbuddy.cn/app | 已推送 AUR（2026-12-04 升级：Windows payload 5.12.3，归档改为 `versions/<ver>/` 布局，port.sh 按 app.asar 实际位置取前缀；deb 运行时 5.11.8、sandbox 5.13.11；载荷声明 node 22.23.4 而上游 deb 仍为 22.22.2，改为随包内置官方 Node 22.23.4 发行包替换运行时 node；asar 头标记但未随包发布的纯 JS 模块按整包缺失跳过，包在而文件缺失仍报错） |
+| workbuddy-intl-agent | 5.12.3.45607466_0c00400a | https://www.workbuddy.ai | 已推送 AUR（2026-12-04 升级：payload 5.12.3 + 归档布局适配 + 内置 Node 22.23.4 替换运行时（同国内版）；IM 后端补丁的幂等性断言与 Wayland 快捷键防护、GPU/IME 启动参数、workbuddy-ai 深链均保留） |
 | kimi-work-bin | 3.2.30 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-12-04 升级，x86_64；启动命令 kimi-work；daimon 去 devDependencies 的前置/后置断言仍在）；LEGACY：不锁定区域，建议改用 kimi-work-intl-bin / kimi-work-cn-bin |
 | minimax-code-bin | 0.8.2 | https://agent.minimax.cn/download | 已推送 AUR（2026-12-04 升级，x86_64；better-sqlite3 12.11.1、node-pty 1.1.0、cua-driver 0.47.9 与上游一致，未变） |
 | kimi-code-intl-bin | 1.6.0 | https://code.kimi.ai/ | 已推送 AUR（2026-12-04 升级；x86_64；1.6.0 的 deb 已是自带 Electron 的完整桌面包（约 112 MB），布局仍为 /opt/Kimi Code；区域固定 global；与国内版 deb 字节相同，共用同一 sha256） |

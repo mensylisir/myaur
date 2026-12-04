@@ -104,3 +104,8 @@ __pycache__/
 
 # Loomy（讯飞）Linux deb
 /loomy-app-bin/*.deb
+# 下载的上游压缩包不入库
+*.tar.xz
+*.tar.gz
+*.zip
+*.deb
