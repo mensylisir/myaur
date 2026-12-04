@@ -103,21 +103,26 @@ done
 # ---------------------------------------------------------------------------
 info "Extracting the Windows application payload"
 mkdir -p "${WORK_DIR}/win"
+# 5.12.3 起 Windows 归档改为多版本布局，应用位于 versions/<ver>/ 下；
+# 这里按 app.asar 的实际位置取前缀，避免版本目录变化时再次失效。
+win_prefix="$(unzip -Z1 "${WIN_ZIP}" \
+  | sed -n 's|^\(.*\)/resources/app\.asar$|\1|p' | head -1)"
+[ -n "${win_prefix}" ] || die "no resources/app.asar in ${WIN_ZIP}"
 # unzip exits 11 if any single pattern matches nothing, so required and
 # optional entries are extracted separately.
 unzip -q "${WIN_ZIP}" -d "${WORK_DIR}/win" \
-  'resources/app.asar' \
-  'resources/app.asar.unpacked/*' ||
-  die "missing resources/app.asar in ${WIN_ZIP}"
-win_resources="${WORK_DIR}/win/resources"
+  "${win_prefix}/resources/app.asar" \
+  "${win_prefix}/resources/app.asar.unpacked/*" ||
+  die "missing ${win_prefix}/resources/app.asar in ${WIN_ZIP}"
+win_resources="${WORK_DIR}/win/${win_prefix}/resources"
 [ -f "${win_resources}/app.asar" ] || die "no resources/app.asar in ${WIN_ZIP}"
 
 node "${SCRIPT_DIR}/asar.cjs" unpack "${win_resources}/app.asar" "${resources}/app.asar.unpacked"
 
 # Report pages are plain assets belonging to the payload, not the donor.
 unzip -q "${WIN_ZIP}" -d "${WORK_DIR}/win" \
-  'resources/conversation-report.html' \
-  'resources/startup-report.html' 2>/dev/null || true
+  "${win_prefix}/resources/conversation-report.html" \
+  "${win_prefix}/resources/startup-report.html" 2>/dev/null || true
 for page in conversation-report.html startup-report.html; do
   if [ -f "${win_resources}/${page}" ]; then
     cp -a "${win_resources}/${page}" "${resources}/"

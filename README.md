@@ -27,18 +27,18 @@
 | trae-cn-ide | 2.3.110868 | https://www.trae.cn/ | 已推送 AUR（2026-12-02 升级；保留 x86_64 归档、CN 角标、floatingChat 防护与 trae-cn 深链声明） |
 | workbuddy-agent | 5.11.3.43806934_ecace0f7 | https://www.workbuddy.cn/app | 已推送 AUR（2026-11-26：Windows payload 未变，deb 运行时升至 5.11.6、sandbox 5.13.3；Wayland 下预置空快捷键避免 Add Keyboard Shortcuts 弹窗，并带 GPU/Wayland IME 启动参数） |
 | workbuddy-intl-agent | 5.11.7.44923190_525fde10 | https://www.workbuddy.ai | 已推送 AUR（2026-11-28 pkgrel 2：Windows payload 5.11.7，deb 运行时 5.11.6、sandbox 5.13.3；shadow asar 装配；IM 后端补丁的幂等判断收紧为只认后端工厂内的 linux 分支，避免上游出现同名字符串时误跳过；保留 Wayland 快捷键防护、GPU/IME 启动参数与 workbuddy-ai 深链） |
-| kimi-work-bin | 3.2.29 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-11-28 pkgrel 2，x86_64；启动命令 kimi-work；daimon 去 devDependencies 现带前置/后置断言，格式变动会直接构建失败）；LEGACY：不锁定区域，建议改用 kimi-work-intl-bin / kimi-work-cn-bin |
-| minimax-code-bin | 0.8.1 | https://agent.minimax.cn/download | 已推送 AUR（2026-12-02 升级，x86_64；cua-driver 同步上游升至 0.47.9，computer-use 删除路径随之更新） |
-| kimi-code-intl-bin | 1.5.1 | https://code.kimi.ai/ | 已推送 AUR（2026-11-28 升级；x86_64；命令 kimi-code，区域固定 global，Wayland 下禁用全局快捷键 portal 避免弹窗；与国内版 deb 字节相同，按同一 sha256 校验） |
-| kimi-code-cn-bin | 1.5.1 | https://code.kimi.com/ | 已推送 AUR（2026-11-28 升级；x86_64；命令 kimi-code-cn，区域固定 mainland-cn，Wayland 下禁用全局快捷键 portal 避免弹窗） |
-| kimi-work-intl-bin | 3.2.29 | https://www.kimi.ai/products/kimi-work | 已推送 AUR（2026-11-28 pkgrel 2：字符串表 id 变更已适配（manual/lastEffective 15466/6565、resourcesPath 21706、appId/.desktop 6775/7472），并新增设备/账号区域 getter 固定——登录页与认证 URL 不再被系统区域带偏；区域固定 overseas，默认关闭 launcher 快捷键） |
-| kimi-work-cn-bin | 3.2.29 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-11-28 pkgrel 2：字符串表 id 变更已适配（manual/lastEffective 15466/6565、resourcesPath 21706、appId/.desktop 6775/7472），并新增设备/账号区域 getter 固定——登录页与认证 URL 不再被系统区域带偏；区域固定 china，默认关闭 launcher 快捷键） |
-| minimax-code-intl-bin | 3.1.21 | https://code.minimax.io/ | 已推送 AUR（2026-12-02 升级，x86_64；区域改写后 .env.local 必须指向 agent.minimax.io；cua-driver 升到 0.47.9；移除已无引用的 node-screenshots 源） |
-| minimax-code-cn-bin | 3.1.21 | https://code.minimax.cn/ | 已推送 AUR（2026-12-02 升级，x86_64；断言安装包 .env.local 必须指向 agent.minimax.cn；cua-driver 升到 0.47.9；移除已无引用的 node-screenshots 源） |
+| kimi-work-bin | 3.2.30 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-12-04 升级，x86_64；启动命令 kimi-work；daimon 去 devDependencies 的前置/后置断言仍在）；LEGACY：不锁定区域，建议改用 kimi-work-intl-bin / kimi-work-cn-bin |
+| minimax-code-bin | 0.8.2 | https://agent.minimax.cn/download | 已推送 AUR（2026-12-04 升级，x86_64；better-sqlite3 12.11.1、node-pty 1.1.0、cua-driver 0.47.9 与上游一致，未变） |
+| kimi-code-intl-bin | 1.6.0 | https://code.kimi.ai/ | 已推送 AUR（2026-12-04 升级；x86_64；1.6.0 的 deb 已是自带 Electron 的完整桌面包（约 112 MB），布局仍为 /opt/Kimi Code；区域固定 global；与国内版 deb 字节相同，共用同一 sha256） |
+| kimi-code-cn-bin | 1.6.0 | https://code.kimi.com/ | 已推送 AUR（2026-12-04 升级；x86_64；区域固定 mainland-cn；自定义协议补丁只在做 protocol 判定的文件生效，1.6.0 新增的配置模块同名常量保持原样 |
+| kimi-work-intl-bin | 3.2.30 | https://www.kimi.ai/products/kimi-work | 已推送 AUR（2026-12-04 升级：字符串表 id 重新反查（manual/lastEffective 25051/20286、resourcesPath 5584、".desktop" 11821），appId 改为字面量故 desktopName 补丁换锚点；区域固定 overseas） |
+| kimi-work-cn-bin | 3.2.30 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-12-04 升级：字符串表 id 同国际版重新反查；区域固定 china，区域字面量断言改为 2 处（上游已无自带 china 字面量）） |
+| minimax-code-intl-bin | 3.1.23 | https://code.minimax.io/ | 已推送 AUR（2026-12-04 升级，x86_64；区域补丁在原 exe 上实跑通，.env.local 断言仍指向 agent.minimax.io；cua-driver 0.47.9、better-sqlite3 12.11.1 未变） |
+| minimax-code-cn-bin | 3.1.23 | https://code.minimax.cn/ | 已推送 AUR（2026-12-04 升级，x86_64；断言 .env.local 仍指向 agent.minimax.cn；Electron 42.11.16 与依赖版本未变） |
 | appclone-bin | 1.1.2 | https://github.com/mensylisir/appclone | 已推送 AUR（2026-11-17） |
 | dumate-app-bin | 1.0.92 | https://www.dumate.cn/ | 已推送 AUR（2026-11-14，x86_64；官方 deb 重打包，版本化 URL；与 AUR 已有 dumate-bin 功能相同） |
 | monkeyai-bin | 26.1203.1 | https://work.baizhi.cloud/ | 已推送 AUR（2026-12-04 升级；百智办公 / MonkeyAI 官方 Linux deb 重打包；deb control 版本与 pkgver 一致，中文名文件按 C.UTF-8 解包完整；x86_64 已构建复核，aarch64 仅校验 sha256） |
-| loomy-app-bin | 0.9.39 | https://loomy.xunfei.cn/ | 已推送 AUR（2026-11-29 新增；讯飞 Loomy Linux 客户端 deb 重打包，取源为第三方镜像、来源不可验证；x86_64 已用 ELECTRON_RUN_AS_NODE 验证二进制可运行、未做 GUI 启动测试，aarch64 仅校验 sha256；自带 Electron 42.3.0，无 Wine、不依赖系统 electron/nodejs；未跑 namcap / clean chroot） |
+| loomy-app-bin | 0.9.39 | https://loomy.xunfei.cn/ | 已推送 AUR（2026-11-29 新增；讯飞 Loomy Linux 客户端 deb 重打包，取源为第三方镜像、来源不可验证；x86_64 已用 ELECTRON_RUN_AS_NODE 验证二进制可运行、未做 GUI 启动测试，aarch64 仅校验 sha256；自带 Electron 42.3.0，无 Wine、不依赖系统 electron/nodejs；未跑 namcap / clean chroot；2026-12-04 复核：上游官网仍无 Linux 入口，镜像 hokeshi 最新也只有 0.9.39，故未跟随 2.0.0） |
 
 ## 打赏
 
