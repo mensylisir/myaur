@@ -6,6 +6,7 @@
 
 | 包名 | 版本 | 上游 | 状态 |
 |---|---|---|---|
+| tarobird | 1.9.0 | https://github.com/cloveric/tarobird | 已推送 AUR（2026-12-10 新增；上游无 Linux 桌面端，仅 headless Host + 自带 Web 客户端；以官方 tgz 为源，构建期按 npm-shrinkwrap 安装依赖：sqlite3 原生编译、node-pty 用预编译；安装到 `/usr/lib/tarobird`，提供 `tarobot`/`tarobird`；构建时校验 sqlite3 与 node-pty 可加载） |
 | antumi-bin | 0.23.0 | https://github.com/flyhero/antumi | 已推送 AUR（2026-12-10 新增；官方 Linux deb 重打包，x86_64；Electron 44.4.3；上游只带 1024 图标，构建时生成 16–1024 全套；desktop 走 `/usr/bin/antumi` 并加 `--ozone-platform-hint=auto --enable-wayland-ime`；随包安装 v0.23.0 tag 的 Apache-2.0 LICENSE） |
 | croli-bin | 0.0.22 | https://croli.net/ | 已推送 AUR（2026-12-10 新增；官方 Linux deb 重打包，x86_64 + aarch64 均校验 sha256，x86_64 已构建复核；Electron 44；桌面入口改走 `/usr/bin/croli` 并加 `--ozone-platform-hint=auto --enable-wayland-ime`；上游无许可证文本，按专有处理；CLI 工具不暴露到 PATH） |
 | qoder-agent | 0.6.2 | https://qoder.com/ | 已推送 AUR（2026-12-04 升级；Electron 43、asar package.json 版本与 desktop Exec 断言通过；sharp-libvips 仍为 8.17.3） |
