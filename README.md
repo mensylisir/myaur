@@ -36,7 +36,7 @@
 | kimi-code-cn-bin | 1.6.0 | https://code.kimi.com/ | 已推送 AUR（2026-12-04 升级；x86_64；区域固定 mainland-cn；自定义协议补丁只在做 protocol 判定的文件生效，1.6.0 新增的配置模块同名常量保持原样 |
 | kimi-work-intl-bin | 3.2.30 | https://www.kimi.ai/products/kimi-work | 已推送 AUR（2026-12-04 升级：字符串表 id 重新反查（manual/lastEffective 25051/20286、resourcesPath 5584、".desktop" 11821），appId 改为字面量故 desktopName 补丁换锚点；区域固定 overseas） |
 | kimi-work-cn-bin | 3.2.30 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-12-04 升级：字符串表 id 同国际版重新反查；区域固定 china，区域字面量断言改为 2 处（上游已无自带 china 字面量）） |
-| minimax-code-intl-bin | 3.1.23 | https://code.minimax.io/ | 已推送 AUR（2026-12-04 升级，x86_64；区域补丁在原 exe 上实跑通，.env.local 断言仍指向 agent.minimax.io；cua-driver 0.47.9、better-sqlite3 12.11.1 未变） |
+| minimax-code-intl-bin | 3.1.24 | https://code.minimax.io/ | 已推送 AUR（2026-12-10 升级，x86_64；区域补丁在原 exe 上实跑通，.env.local 断言指向 agent.minimax.io；Electron 42.11.16 未变） |
 | minimax-code-cn-bin | 3.1.23 | https://code.minimax.cn/ | 已推送 AUR（2026-12-04 升级，x86_64；断言 .env.local 仍指向 agent.minimax.cn；Electron 42.11.16 与依赖版本未变） |
 | appclone-bin | 1.1.2 | https://github.com/mensylisir/appclone | 已推送 AUR（2026-11-17） |
 | dumate-app-bin | 1.0.101 | https://www.dumate.cn/ | 已推送 AUR（2026-12-10 升级，x86_64；官方 deb 重打包，版本化 URL；与 AUR 已有 dumate-bin 功能相同） |
