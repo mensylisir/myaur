@@ -22,7 +22,7 @@
 | zcode-zai-cn-bin | 4.1.2_11125 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-02 升级：asar 只保留 Z.ai (CN) 登录源；ZCN 角标；独立 /opt 与数据目录） |
 | gw2api-bin | 4.34.1 | https://github.com/zexadev/gemini-web2api-go | 已推送 AUR（2026-12-04 升级；打包方式不变） |
 | apifox-appimage-bin | 2.8.55 | https://apifox.com/ | 已推送 AUR（2026-11-18；官方 Linux AppImage 重打包，自带 Electron 37。AUR 的 `apifox-bin` 归他人所有，故用此名） |
-| kilo-desktop-bin | 1.0.0.20261117 | https://kilo.ai | 已推送 AUR（2026-11-19；Anaconda Kilo Desktop 官方 deb 重打包，pkgver 追加 deb 构建日期） |
+| kilo-desktop-bin | 1.0.1.20261207 | https://kilo.ai | 已推送 AUR（2026-12-10 升级；Anaconda Kilo Desktop 官方 deb 重打包，pkgver 追加 deb 构建日期；Electron 45.6.1） |
 | claudemom | 0.1.14 | https://github.com/BigPizzaV3/ClaudeMom | 已推送 AUR（2026-11-24 升级；保留 launcher 路径、sherpa-onnx 1.13.8 静态库与 zstd/ring/sqlite3 链接参数） |
 | catpaw-cn | 2026.1030.1130 | https://s3plus.meituan.net/catpaw-external-resources/ide/win32-x64/stable/ | 已推送 AUR（2026-11-09） |
 | catpaw | 2026.1111.1938 | https://s3-fra01-eu.mykeeta.net/catpaw-overseas/ide/win32-x64/stable/ | 已推送 AUR（2026-11-12，pkgrel 1） |
@@ -86,7 +86,7 @@ SMTP_PASS=<QQ 邮箱授权码> python3 scripts/check-upstream-updates.py --mail
 | zcode-intl-bin / zcode-cn-bin / zcode-zai-cn-bin | 官方下载页的 linux-x64 deb 链接，再读 control 归档的 `Version`（含 Debian revision） |
 | gw2api-bin | GitHub Releases API |
 | apifox-appimage-bin | 官方 `download/latest.yml`（与 Linux AppImage 同一发布版本） |
-| kilo-desktop-bin | 官方 `latest` deb（control `Version` 恒为 1.0.0，再拼上 Last-Modified 日期） |
+| kilo-desktop-bin | 官方 `latest` deb（control `Version` 为 1.0.1，再拼上 Last-Modified 日期） |
 | claudemom | GitHub 版本 tag（上游不发 Linux 产物，也没有 release 版本语义） |
 | monkeyai-bin | 官方 electron-builder `latest-linux.yml`（优先取 deb，`release.monkeycode-ai.com`） |
 | loomy-app-bin | 官网 `/api/download?platform=win` 重定向文件名（`Loomy-Setup-<ver>.exe`；站点无 Linux 入口，跟踪的是 Windows 版本，可能领先于镜像里的 deb） |
