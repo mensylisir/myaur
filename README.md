@@ -18,7 +18,7 @@
 | mimo-desktop-bin | 26.1201.11135 | https://mimo.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级；探测与文件名改以官方 manifest 的 `linux-x64-deb` 条目为准，文件名必带 `.10001` 构建号；新增 control Version 与载荷路径断言；envguard 降级为兜底） |
 | mimo-desktop-intl-bin | 26.1201.11135 | https://mimo-ai.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级，x86_64；manifest 的 `mimodesktopai` 渠道 + `.10001` 文件名；INTL 角标，可与国内版并存） |
 | zcode-intl-bin | 4.1.2_11125 | https://zcode.z.ai/ | 已推送 AUR（2026-12-02 升级：asar 只保留 Z.ai 全球登录源；INTL 角标；语言跟随系统） |
-| zcode-cn-bin | 4.1.2_11125 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-02 升级：asar 只保留 BigModel 登录源；CN 角标；语言跟随系统） |
+| zcode-cn-bin | 4.2.0_11320 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-10 升级：asar 只保留 BigModel 登录源；CN 角标；语言跟随系统） |
 | zcode-zai-cn-bin | 4.1.2_11125 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-02 升级：asar 只保留 Z.ai (CN) 登录源；ZCN 角标；独立 /opt 与数据目录） |
 | gw2api-bin | 4.34.1 | https://github.com/zexadev/gemini-web2api-go | 已推送 AUR（2026-12-04 升级；打包方式不变） |
 | apifox-appimage-bin | 2.8.55 | https://apifox.com/ | 已推送 AUR（2026-11-18；官方 Linux AppImage 重打包，自带 Electron 37。AUR 的 `apifox-bin` 归他人所有，故用此名） |
