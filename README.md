@@ -13,7 +13,7 @@
 | qoder-cn-agent | 0.6.8 | https://qoder.cn | 已推送 AUR（2026-12-10 升级；断言同国际版；上游 CN 图标自带折角标记，不额外加角标） |
 | qoder-ide | 1.43.0 | https://qoder.com/ | 已推送 AUR（2026-12-04 升级；Electron 42；featureFlags 仍为单 version 条目且等于 pkgver；探测以 `release/latest` RPM 的 NEVRA 为准） |
 | qoder-cn-ide | 1.43.0 | https://qoder.cn | 已推送 AUR（2026-12-04 升级；断言同国际版；包内 name 仍为 QoderCN、desktopName 为 qoder-cn-ide.desktop） |
-| qoderwake-bin | 1.2.29 | https://qoder.com/ | 已推送 AUR（2026-12-04 升级；区域断言 x86_64/aarch64 均 1 命中，region 为 global；保留 INTL 角标） |
+| qoderwake-bin | 1.2.31 | https://qoder.com/ | 已推送 AUR（2026-12-10 升级；区域断言 x86_64 1 命中，region 为 global；保留 INTL 角标） |
 | qoderwake-cn-bin | 1.2.29_cn | https://qoder.cn | 已推送 AUR（2026-12-04 升级；区域断言双架构均 1 命中，region 为 cn；保留 CN 角标） |
 | mimo-desktop-bin | 26.1201.11135 | https://mimo.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级；探测与文件名改以官方 manifest 的 `linux-x64-deb` 条目为准，文件名必带 `.10001` 构建号；新增 control Version 与载荷路径断言；envguard 降级为兜底） |
 | mimo-desktop-intl-bin | 26.1201.11135 | https://mimo-ai.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级，x86_64；manifest 的 `mimodesktopai` 渠道 + `.10001` 文件名；INTL 角标，可与国内版并存） |
