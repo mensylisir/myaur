@@ -33,7 +33,7 @@
 | kimi-work-bin | 3.2.30 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-12-04 升级，x86_64；启动命令 kimi-work；daimon 去 devDependencies 的前置/后置断言仍在）；LEGACY：不锁定区域，建议改用 kimi-work-intl-bin / kimi-work-cn-bin |
 | minimax-code-bin | 0.8.8 | https://agent.minimax.cn/download | 已推送 AUR（2026-12-10 升级，x86_64；better-sqlite3 12.11.1、cua-driver 0.47.9 等 optional 依赖与上游一致，未变） |
 | kimi-code-intl-bin | 1.7.0 | https://code.kimi.ai/ | 已推送 AUR（2026-12-10 升级；x86_64；deb 为自带 Electron 的完整桌面包（约 112 MB），布局仍为 /opt/Kimi Code；区域固定 global；与国内版 deb 字节相同，共用同一 sha256） |
-| kimi-code-cn-bin | 1.6.0 | https://code.kimi.com/ | 已推送 AUR（2026-12-04 升级；x86_64；区域固定 mainland-cn；自定义协议补丁只在做 protocol 判定的文件生效，1.6.0 新增的配置模块同名常量保持原样 |
+| kimi-code-cn-bin | 1.7.0 | https://code.kimi.com/ | 已推送 AUR（2026-12-10 升级；x86_64；区域固定 mainland-cn；自定义协议补丁适配 1.7.0 的 `protocol!==` 判定，只在做 protocol 判定的文件生效 |
 | kimi-work-intl-bin | 3.2.30 | https://www.kimi.ai/products/kimi-work | 已推送 AUR（2026-12-04 升级：字符串表 id 重新反查（manual/lastEffective 25051/20286、resourcesPath 5584、".desktop" 11821），appId 改为字面量故 desktopName 补丁换锚点；区域固定 overseas） |
 | kimi-work-cn-bin | 3.2.30 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-12-04 升级：字符串表 id 同国际版重新反查；区域固定 china，区域字面量断言改为 2 处（上游已无自带 china 字面量）） |
 | minimax-code-intl-bin | 3.1.24 | https://code.minimax.io/ | 已推送 AUR（2026-12-10 升级，x86_64；区域补丁在原 exe 上实跑通，.env.local 断言指向 agent.minimax.io；Electron 42.11.16 未变） |
