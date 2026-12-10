@@ -10,7 +10,7 @@
 | antumi-bin | 0.23.0 | https://github.com/flyhero/antumi | 已推送 AUR（2026-12-10 新增；官方 Linux deb 重打包，x86_64；Electron 44.4.3；上游只带 1024 图标，构建时生成 16–1024 全套；desktop 走 `/usr/bin/antumi` 并加 `--ozone-platform-hint=auto --enable-wayland-ime`；随包安装 v0.23.0 tag 的 Apache-2.0 LICENSE） |
 | croli-bin | 0.0.22 | https://croli.net/ | 已推送 AUR（2026-12-10 新增；官方 Linux deb 重打包，x86_64 + aarch64 均校验 sha256，x86_64 已构建复核；Electron 44；桌面入口改走 `/usr/bin/croli` 并加 `--ozone-platform-hint=auto --enable-wayland-ime`；上游无许可证文本，按专有处理；CLI 工具不暴露到 PATH） |
 | qoder-agent | 0.6.8 | https://qoder.com/ | 已推送 AUR（2026-12-10 升级；Electron 43.8.4、asar package.json 版本与 desktop Exec 断言通过；sharp-libvips 仍为 8.17.3） |
-| qoder-cn-agent | 0.6.2 | https://qoder.cn | 已推送 AUR（2026-12-04 升级；断言同国际版；上游 CN 图标自带折角标记，不额外加角标） |
+| qoder-cn-agent | 0.6.8 | https://qoder.cn | 已推送 AUR（2026-12-10 升级；断言同国际版；上游 CN 图标自带折角标记，不额外加角标） |
 | qoder-ide | 1.43.0 | https://qoder.com/ | 已推送 AUR（2026-12-04 升级；Electron 42；featureFlags 仍为单 version 条目且等于 pkgver；探测以 `release/latest` RPM 的 NEVRA 为准） |
 | qoder-cn-ide | 1.43.0 | https://qoder.cn | 已推送 AUR（2026-12-04 升级；断言同国际版；包内 name 仍为 QoderCN、desktopName 为 qoder-cn-ide.desktop） |
 | qoderwake-bin | 1.2.29 | https://qoder.com/ | 已推送 AUR（2026-12-04 升级；区域断言 x86_64/aarch64 均 1 命中，region 为 global；保留 INTL 角标） |
