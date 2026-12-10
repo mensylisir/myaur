@@ -27,7 +27,7 @@
 | catpaw-cn | 2026.1030.1130 | https://s3plus.meituan.net/catpaw-external-resources/ide/win32-x64/stable/ | 已推送 AUR（2026-11-09） |
 | catpaw | 2026.1111.1938 | https://s3-fra01-eu.mykeeta.net/catpaw-overseas/ide/win32-x64/stable/ | 已推送 AUR（2026-11-12，pkgrel 1） |
 | trae-ide | 2.3.106769 | https://www.trae.cn/ | 已推送 AUR（2026-11-26 升级；保留国际版圆形 INTL 角标；补 x-scheme-handler/trae 深链声明） |
-| trae-cn-ide | 2.3.110868 | https://www.trae.cn/ | 已推送 AUR（2026-12-02 升级；保留 x86_64 归档、CN 角标、floatingChat 防护与 trae-cn 深链声明） |
+| trae-cn-ide | 2.3.115364 | https://www.trae.cn/ | 已推送 AUR（2026-12-10 升级；保留 x86_64 归档、CN 角标、floatingChat 防护与 trae-cn 深链声明） |
 | workbuddy-agent | 5.12.3.45538627_ecf7b820 | https://www.workbuddy.cn/app | 已推送 AUR（2026-12-04 升级：Windows payload 5.12.3，归档改为 `versions/<ver>/` 布局，port.sh 按 app.asar 实际位置取前缀；deb 运行时 5.11.8、sandbox 5.13.11；载荷声明 node 22.23.4 而上游 deb 仍为 22.22.2，改为随包内置官方 Node 22.23.4 发行包替换运行时 node；asar 头标记但未随包发布的纯 JS 模块按整包缺失跳过，包在而文件缺失仍报错；2026-12-05 pkgrel 2：快捷键守卫改为代码级补丁，Wayland 下跳过仍为默认值 Shift+Alt+W 的注册，消除 GNOME “Add Keyboard Shortcuts” 弹窗；2026-12-06 pkgrel 3：同一守卫覆盖截图默认快捷键 Alt+Ctrl+A，该值由渲染进程启动时无条件下发） |
 | workbuddy-intl-agent | 5.12.3.45607466_0c00400a | https://www.workbuddy.ai | 已推送 AUR（2026-12-04 升级：payload 5.12.3 + 归档布局适配 + 内置 Node 22.23.4 替换运行时（同国内版）；IM 后端补丁的幂等性断言与 Wayland 快捷键防护、GPU/IME 启动参数、workbuddy-ai 深链均保留；2026-12-05 pkgrel 2：快捷键守卫改为代码级补丁，Wayland 下跳过仍为默认值 Shift+Alt+W 的注册，消除 GNOME “Add Keyboard Shortcuts” 弹窗；2026-12-06 pkgrel 3：同一守卫覆盖截图默认快捷键 Alt+Ctrl+A，该值由渲染进程启动时无条件下发） |
 | kimi-work-bin | 3.2.30 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-12-04 升级，x86_64；启动命令 kimi-work；daimon 去 devDependencies 的前置/后置断言仍在）；LEGACY：不锁定区域，建议改用 kimi-work-intl-bin / kimi-work-cn-bin |
