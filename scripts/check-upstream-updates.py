@@ -623,6 +623,16 @@ PRODUCTS: tuple[tuple[str, str, Any], ...] = (
      lambda _cur: probe_electron_yml("https://cdn.kimi.com/kimi-code/desktop/latest-linux.yml")),
     ("appclone-bin", "appclone",
      lambda _cur: probe_github_release("mensylisir/appclone")),
+    ("croli-bin", "Croli",
+     lambda _cur: probe_electron_yml("https://download.croli.net/release/latest-linux.yml")),
+    ("antumi-bin", "Antumi",
+     lambda _cur: probe_github_release("flyhero/antumi")),
+    ("tarobird", "TaroBird",
+     lambda _cur: probe_github_release("cloveric/tarobird")),
+    ("dumate-app-bin", "百度 DuMate",
+     lambda _cur: probe_deb_control(
+         "https://dumate-app-public.cdn.bcebos.com/release-info/linux-artifacts/"
+         "Dumate-linux-amd64-latest.deb")),
 )
 
 
