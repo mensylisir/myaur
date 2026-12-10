@@ -23,7 +23,7 @@
 | gw2api-bin | 4.34.1 | https://github.com/zexadev/gemini-web2api-go | 已推送 AUR（2026-12-04 升级；打包方式不变） |
 | apifox-appimage-bin | 2.8.55 | https://apifox.com/ | 已推送 AUR（2026-11-18；官方 Linux AppImage 重打包，自带 Electron 37。AUR 的 `apifox-bin` 归他人所有，故用此名） |
 | kilo-desktop-bin | 1.0.1.20261207 | https://kilo.ai | 已推送 AUR（2026-12-10 升级；Anaconda Kilo Desktop 官方 deb 重打包，pkgver 追加 deb 构建日期；Electron 45.6.1） |
-| claudemom | 0.1.14 | https://github.com/BigPizzaV3/ClaudeMom | 已推送 AUR（2026-11-24 升级；保留 launcher 路径、sherpa-onnx 1.13.8 静态库与 zstd/ring/sqlite3 链接参数） |
+| claudemom | 0.1.17 | https://github.com/BigPizzaV3/ClaudeMom | 已推送 AUR（2026-12-10 升级；launcher 路径、sherpa-onnx 1.13.8 静态库与 zstd/ring/sqlite3 链接参数不变，Cargo.lock 断言通过） |
 | catpaw-cn | 2026.1127.1736 | https://s3plus.meituan.net/catpaw-external-resources/ide/win32-x64/stable/ | 已推送 AUR（2026-12-10 升级；innoextract 解包，Electron 42.11.2 / Node 24.18.0 / Python 3.12.13 未变，CLI 更新到 1.2.0-beta.87；overlay 与 skill manifests 补丁均命中） |
 | catpaw | 2026.1111.1938 | https://s3-fra01-eu.mykeeta.net/catpaw-overseas/ide/win32-x64/stable/ | 已推送 AUR（2026-11-12，pkgrel 1） |
 | trae-ide | 2.3.106769 | https://www.trae.cn/ | 已推送 AUR（2026-11-26 升级；保留国际版圆形 INTL 角标；补 x-scheme-handler/trae 深链声明） |
