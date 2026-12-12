@@ -23,7 +23,7 @@
 | gw2api-bin | 4.34.1 | https://github.com/zexadev/gemini-web2api-go | 已推送 AUR（2026-12-04 升级；打包方式不变） |
 | apifox-appimage-bin | 2.8.55 | https://apifox.com/ | 已推送 AUR（2026-11-18；官方 Linux AppImage 重打包，自带 Electron 37。AUR 的 `apifox-bin` 归他人所有，故用此名） |
 | kettu-appimage-bin | 0.1.65 | https://github.com/KettuAI/Kettu | 已推送 AUR（2026-12-12 新增；官方 Linux AppImage 重打包，x86_64 + aarch64 均校验 sha256 并解包核对载荷，x86_64 已构建复核；自带 Electron 44.9.2 及与其 ABI 匹配的 Linux 原生模块（node-pty/agent-device/serve-sim）与 helper（kettu-browser-host、kettu-mcp-bridge、cua-driver）；应用从 PATH 调 `node` 跑包式 agent/MCP，故硬依赖 nodejs；desktop 改走 `/usr/bin/kettu` 并安装 setuid chrome-sandbox（AppImage 原本只能加 `--no-sandbox`）；自更新在无 `$APPIMAGE` 时自动停用，更新走 pacman；AUR 的 `kettu-bin` 归他人所有且依赖系统 electron44，故用此名） |
-| kilo-desktop-bin | 1.0.1.20261207 | https://kilo.ai | 已推送 AUR（2026-12-10 升级；Anaconda Kilo Desktop 官方 deb 重打包，pkgver 追加 deb 构建日期；Electron 45.6.1） |
+| kilo-desktop-bin | 1.0.2.20261211 | https://kilo.ai | 已推送 AUR（2026-12-12 升级；上游在固定 `latest` 地址上重建了 deb，control Version 1.0.1→1.0.2（Last-Modified 2026-12-11），旧哈希导致 AUR 安装必然失败；Electron 45.6.1→45.7.0，Chromium 156.0.8078.129 未变，原生模块仍同源打包；载荷新增 resources/{bridge,kilo-plugin,notebook,runtimed,terminal}，其余布局不变） |
 | claudemom | 0.1.17 | https://github.com/BigPizzaV3/ClaudeMom | 已推送 AUR（2026-12-10 升级；launcher 路径、sherpa-onnx 1.13.8 静态库与 zstd/ring/sqlite3 链接参数不变，Cargo.lock 断言通过） |
 | catpaw-cn | 2026.1127.1736 | https://s3plus.meituan.net/catpaw-external-resources/ide/win32-x64/stable/ | 已推送 AUR（2026-12-10 升级；innoextract 解包，Electron 42.11.2 / Node 24.18.0 / Python 3.12.13 未变，CLI 更新到 1.2.0-beta.87；overlay 与 skill manifests 补丁均命中） |
 | catpaw | 2026.1111.1938 | https://s3-fra01-eu.mykeeta.net/catpaw-overseas/ide/win32-x64/stable/ | 已推送 AUR（2026-11-12，pkgrel 1） |
