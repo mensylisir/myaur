@@ -42,7 +42,7 @@
 | appclone-bin | 1.1.2 | https://github.com/mensylisir/appclone | 已推送 AUR（2026-11-17） |
 | dumate-app-bin | 1.0.101 | https://www.dumate.cn/ | 已推送 AUR（2026-12-10 升级，x86_64；官方 deb 重打包，版本化 URL；与 AUR 已有 dumate-bin 功能相同） |
 | monkeyai-bin | 26.1209.1 | https://work.baizhi.cloud/ | 已推送 AUR（2026-12-10 升级；百智办公 / MonkeyAI 官方 Linux deb 重打包；deb control 版本与 pkgver 一致，中文名文件按 C.UTF-8 解包完整；x86_64 已构建复核，aarch64 仅校验 sha256） |
-| loomy-app-bin | 2.0.0 | https://loomy.xunfei.cn/ | 已推送 AUR（2026-12-11 升级；上游 2.0.0 去掉 app.asar 改用 resources/app 目录、可执行文件改为 Loomy、载荷约 65700 条目，相应调整清单/架构/版本断言与软链；StartupWMClass 保留上游 loomy-desktop-v2；不再强制 --no-sandbox，chrome-sandbox 按上游保持非 setuid；deb 仍夹带 Windows 专用 helper，惰性保留；x86_64 已构建核验，aarch64 仅校验 sha256 与载荷布局） |
+| loomy-app-bin | 2.0.0 | https://loomy.xunfei.cn/ | 已推送 AUR（2026-12-13 pkgrel=2：修正镜像 release tag——2.0.0 的 tag 是 `Loomy2.0.0.0` 而非 `Loomy2.0.0`，旧 URL 404 导致无法安装；2026-12-11 升级：上游 2.0.0 去掉 app.asar 改用 resources/app 目录、可执行文件改为 Loomy、载荷约 65700 条目，相应调整清单/架构/版本断言与软链；StartupWMClass 保留上游 loomy-desktop-v2；不再强制 --no-sandbox，chrome-sandbox 按上游保持非 setuid；deb 仍夹带 Windows 专用 helper，惰性保留；x86_64 已构建核验，aarch64 仅校验 sha256 与载荷布局） |
 
 ## 打赏
 
