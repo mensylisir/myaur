@@ -22,6 +22,7 @@
 | zcode-zai-cn-bin | 4.2.0_11320 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-10 升级：asar 只保留 Z.ai (CN) 登录源；ZCN 角标；独立 /opt 与数据目录） |
 | gw2api-bin | 4.34.1 | https://github.com/zexadev/gemini-web2api-go | 已推送 AUR（2026-12-04 升级；打包方式不变） |
 | apifox-appimage-bin | 2.8.55 | https://apifox.com/ | 已推送 AUR（2026-11-18；官方 Linux AppImage 重打包，自带 Electron 37。AUR 的 `apifox-bin` 归他人所有，故用此名） |
+| kettu-appimage-bin | 0.1.65 | https://github.com/KettuAI/Kettu | 已推送 AUR（2026-12-12 新增；官方 Linux AppImage 重打包，x86_64 + aarch64 均校验 sha256 并解包核对载荷，x86_64 已构建复核；自带 Electron 44.9.2 及与其 ABI 匹配的 Linux 原生模块（node-pty/agent-device/serve-sim）与 helper（kettu-browser-host、kettu-mcp-bridge、cua-driver）；应用从 PATH 调 `node` 跑包式 agent/MCP，故硬依赖 nodejs；desktop 改走 `/usr/bin/kettu` 并安装 setuid chrome-sandbox（AppImage 原本只能加 `--no-sandbox`）；自更新在无 `$APPIMAGE` 时自动停用，更新走 pacman；AUR 的 `kettu-bin` 归他人所有且依赖系统 electron44，故用此名） |
 | kilo-desktop-bin | 1.0.1.20261207 | https://kilo.ai | 已推送 AUR（2026-12-10 升级；Anaconda Kilo Desktop 官方 deb 重打包，pkgver 追加 deb 构建日期；Electron 45.6.1） |
 | claudemom | 0.1.17 | https://github.com/BigPizzaV3/ClaudeMom | 已推送 AUR（2026-12-10 升级；launcher 路径、sherpa-onnx 1.13.8 静态库与 zstd/ring/sqlite3 链接参数不变，Cargo.lock 断言通过） |
 | catpaw-cn | 2026.1127.1736 | https://s3plus.meituan.net/catpaw-external-resources/ide/win32-x64/stable/ | 已推送 AUR（2026-12-10 升级；innoextract 解包，Electron 42.11.2 / Node 24.18.0 / Python 3.12.13 未变，CLI 更新到 1.2.0-beta.87；overlay 与 skill manifests 补丁均命中） |
@@ -41,7 +42,7 @@
 | appclone-bin | 1.1.2 | https://github.com/mensylisir/appclone | 已推送 AUR（2026-11-17） |
 | dumate-app-bin | 1.0.101 | https://www.dumate.cn/ | 已推送 AUR（2026-12-10 升级，x86_64；官方 deb 重打包，版本化 URL；与 AUR 已有 dumate-bin 功能相同） |
 | monkeyai-bin | 26.1209.1 | https://work.baizhi.cloud/ | 已推送 AUR（2026-12-10 升级；百智办公 / MonkeyAI 官方 Linux deb 重打包；deb control 版本与 pkgver 一致，中文名文件按 C.UTF-8 解包完整；x86_64 已构建复核，aarch64 仅校验 sha256） |
-| loomy-app-bin | 0.9.39 | https://loomy.xunfei.cn/ | 已推送 AUR（2026-11-29 新增；讯飞 Loomy Linux 客户端 deb 重打包，取源为第三方镜像、来源不可验证；x86_64 已用 ELECTRON_RUN_AS_NODE 验证二进制可运行、未做 GUI 启动测试，aarch64 仅校验 sha256；自带 Electron 42.3.0，无 Wine、不依赖系统 electron/nodejs；未跑 namcap / clean chroot；2026-12-04 复核：上游官网仍无 Linux 入口，镜像 hokeshi 最新也只有 0.9.39，故未跟随 2.0.0） |
+| loomy-app-bin | 2.0.0 | https://loomy.xunfei.cn/ | 已推送 AUR（2026-12-11 升级；上游 2.0.0 去掉 app.asar 改用 resources/app 目录、可执行文件改为 Loomy、载荷约 65700 条目，相应调整清单/架构/版本断言与软链；StartupWMClass 保留上游 loomy-desktop-v2；不再强制 --no-sandbox，chrome-sandbox 按上游保持非 setuid；deb 仍夹带 Windows 专用 helper，惰性保留；x86_64 已构建核验，aarch64 仅校验 sha256 与载荷布局） |
 
 ## 打赏
 

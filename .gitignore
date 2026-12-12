@@ -29,6 +29,9 @@ src/
 /apifox-appimage-bin/*.zip
 /apifox-appimage-bin/*.AppImage
 
+# kettu 官方 Linux 归档
+/kettu-appimage-bin/*.AppImage
+
 # workbuddy port downloads
 /workbuddy-*/*.zip
 /workbuddy-*/*.deb

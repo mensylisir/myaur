@@ -627,6 +627,8 @@ PRODUCTS: tuple[tuple[str, str, Any], ...] = (
      lambda _cur: probe_electron_yml("https://download.croli.net/release/latest-linux.yml")),
     ("antumi-bin", "Antumi",
      lambda _cur: probe_github_release("flyhero/antumi")),
+    ("kettu-appimage-bin", "Kettu",
+     lambda _cur: probe_github_release("KettuAI/Kettu")),
     ("tarobird", "TaroBird",
      lambda _cur: probe_github_release("cloveric/tarobird")),
     ("dumate-app-bin", "百度 DuMate",
