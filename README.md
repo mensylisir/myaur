@@ -13,8 +13,8 @@
 | qoder-cn-agent | 0.6.8 | https://qoder.cn | 已推送 AUR（2026-12-10 升级；断言同国际版；上游 CN 图标自带折角标记，不额外加角标） |
 | qoder-ide | 1.43.0 | https://qoder.com/ | 已推送 AUR（2026-12-04 升级；Electron 42；featureFlags 仍为单 version 条目且等于 pkgver；探测以 `release/latest` RPM 的 NEVRA 为准） |
 | qoder-cn-ide | 1.43.0 | https://qoder.cn | 已推送 AUR（2026-12-04 升级；断言同国际版；包内 name 仍为 QoderCN、desktopName 为 qoder-cn-ide.desktop） |
-| qoderwake-bin | 1.2.31 | https://qoder.com/ | 已推送 AUR（2026-12-10 升级；区域断言 x86_64 1 命中，region 为 global；保留 INTL 角标） |
-| qoderwake-cn-bin | 1.3.0_cn | https://qoder.cn | 已推送 AUR（2026-12-10 升级；区域断言 x86_64 1 命中，region 为 cn；保留 CN 角标） |
+| qoderwake-bin | 1.3.4 | https://qoder.com/ | 已推送 AUR（2026-12-10 升级；区域断言 x86_64 1 命中，region 为 global；保留 INTL 角标） |
+| qoderwake-cn-bin | 1.3.4_cn | https://qoder.cn | 已推送 AUR（2026-12-10 升级；区域断言 x86_64 1 命中，region 为 cn；保留 CN 角标） |
 | mimo-desktop-bin | 26.1209.91715 | https://mimo.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级；探测与文件名改以官方 manifest 的 `linux-x64-deb` 条目为准，文件名必带 `.10001` 构建号；新增 control Version 与载荷路径断言；envguard 降级为兜底） |
 | mimo-desktop-intl-bin | 26.1209.91715 | https://mimo-ai.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级，x86_64；manifest 的 `mimodesktopai` 渠道 + `.10001` 文件名；INTL 角标，可与国内版并存） |
 | zcode-intl-bin | 4.2.1_11467 | https://zcode.z.ai/ | 已推送 AUR（2026-12-10 升级：asar 只保留 Z.ai 全球登录源；INTL 角标；语言跟随系统） |
@@ -32,7 +32,7 @@
 | workbuddy-agent | 5.12.3.45538627_ecf7b820 | https://www.workbuddy.cn/app | 已推送 AUR（2026-12-04 升级：Windows payload 5.12.3，归档改为 `versions/<ver>/` 布局，port.sh 按 app.asar 实际位置取前缀；deb 运行时 5.11.8、sandbox 5.13.11；载荷声明 node 22.23.4 而上游 deb 仍为 22.22.2，改为随包内置官方 Node 22.23.4 发行包替换运行时 node；asar 头标记但未随包发布的纯 JS 模块按整包缺失跳过，包在而文件缺失仍报错；2026-12-05 pkgrel 2：快捷键守卫改为代码级补丁，Wayland 下跳过仍为默认值 Shift+Alt+W 的注册，消除 GNOME “Add Keyboard Shortcuts” 弹窗；2026-12-06 pkgrel 3：同一守卫覆盖截图默认快捷键 Alt+Ctrl+A，该值由渲染进程启动时无条件下发） |
 | workbuddy-intl-agent | 5.12.4.46031840_59e2205b | https://www.workbuddy.ai | 已推送 AUR（2026-12-10 升级：payload 5.12.4 + 归档布局适配 + 内置 Node 22.23.4 替换运行时（同国内版）；IM 后端补丁的幂等性断言与 Wayland 快捷键防护、GPU/IME 启动参数、workbuddy-ai 深链均保留；2026-12-05 pkgrel 2：快捷键守卫改为代码级补丁，Wayland 下跳过仍为默认值 Shift+Alt+W 的注册，消除 GNOME “Add Keyboard Shortcuts” 弹窗；2026-12-06 pkgrel 3：同一守卫覆盖截图默认快捷键 Alt+Ctrl+A，该值由渲染进程启动时无条件下发） |
 | kimi-work-bin | 3.2.30 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-12-04 升级，x86_64；启动命令 kimi-work；daimon 去 devDependencies 的前置/后置断言仍在）；LEGACY：不锁定区域，建议改用 kimi-work-intl-bin / kimi-work-cn-bin |
-| minimax-code-bin | 0.8.8 | https://agent.minimax.cn/download | 已推送 AUR（2026-12-10 升级，x86_64；better-sqlite3 12.11.1、cua-driver 0.47.9 等 optional 依赖与上游一致，未变） |
+| minimax-code-bin | 0.8.9 | https://agent.minimax.cn/download | 已推送 AUR（2026-12-10 升级，x86_64；better-sqlite3 12.11.1、cua-driver 0.47.9 等 optional 依赖与上游一致，未变） |
 | kimi-code-intl-bin | 1.7.1 | https://code.kimi.ai/ | 已推送 AUR（2026-12-10 升级；x86_64；deb 为自带 Electron 的完整桌面包（约 112 MB），布局仍为 /opt/Kimi Code；区域固定 global；与国内版 deb 字节相同，共用同一 sha256） |
 | kimi-code-cn-bin | 1.7.1 | https://code.kimi.com/ | 已推送 AUR（2026-12-10 升级；x86_64；区域固定 mainland-cn；自定义协议补丁适配 1.7.0 的 `protocol!==` 判定，只在做 protocol 判定的文件生效 |
 | kimi-work-intl-bin | 3.2.30 | https://www.kimi.ai/products/kimi-work | 已推送 AUR（2026-12-04 升级：字符串表 id 重新反查（manual/lastEffective 25051/20286、resourcesPath 5584、".desktop" 11821），appId 改为字面量故 desktopName 补丁换锚点；区域固定 overseas） |
