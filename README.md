@@ -8,19 +8,19 @@
 |---|---|---|---|
 | tarobird | 1.9.0 | https://github.com/cloveric/tarobird | 已推送 AUR（2026-12-10 新增；上游无 Linux 桌面端，仅 headless Host + 自带 Web 客户端；以官方 tgz 为源，构建期按 npm-shrinkwrap 安装依赖：sqlite3 原生编译、node-pty 用预编译；安装到 `/usr/lib/tarobird`，提供 `tarobot`/`tarobird`；构建时校验 sqlite3 与 node-pty 可加载；1.9.0-3 修复构建 umask 泄漏造成的 0600/0700 权限（`tarobot` 直接 EACCES），并新增 `TaroBird` 桌面图标（256px）：点击由 `tarobird-launch` 确保 host 运行、生成一次性浏览器配对链接并用默认浏览器打开，配对码仍需在终端 `tarobot devices approve` 确认） |
 | antumi-bin | 0.23.0 | https://github.com/flyhero/antumi | 已推送 AUR（2026-12-10 新增；官方 Linux deb 重打包，x86_64；Electron 44.4.3；上游只带 1024 图标，构建时生成 16–1024 全套；desktop 走 `/usr/bin/antumi` 并加 `--ozone-platform-hint=auto --enable-wayland-ime`；随包安装 v0.23.0 tag 的 Apache-2.0 LICENSE） |
-| croli-bin | 0.0.22 | https://croli.net/ | 已推送 AUR（2026-12-10 新增；官方 Linux deb 重打包，x86_64 + aarch64 均校验 sha256，x86_64 已构建复核；Electron 44；桌面入口改走 `/usr/bin/croli` 并加 `--ozone-platform-hint=auto --enable-wayland-ime`；上游无许可证文本，按专有处理；CLI 工具不暴露到 PATH） |
+| croli-bin | 0.0.24 | https://croli.net/ | 已推送 AUR（2026-12-10 新增；官方 Linux deb 重打包，x86_64 + aarch64 均校验 sha256，x86_64 已构建复核；Electron 44；桌面入口改走 `/usr/bin/croli` 并加 `--ozone-platform-hint=auto --enable-wayland-ime`；上游无许可证文本，按专有处理；CLI 工具不暴露到 PATH） |
 | qoder-agent | 0.6.8 | https://qoder.com/ | 已推送 AUR（2026-12-10 升级；Electron 43.8.4、asar package.json 版本与 desktop Exec 断言通过；sharp-libvips 仍为 8.17.3） |
 | qoder-cn-agent | 0.6.8 | https://qoder.cn | 已推送 AUR（2026-12-10 升级；断言同国际版；上游 CN 图标自带折角标记，不额外加角标） |
 | qoder-ide | 1.43.0 | https://qoder.com/ | 已推送 AUR（2026-12-04 升级；Electron 42；featureFlags 仍为单 version 条目且等于 pkgver；探测以 `release/latest` RPM 的 NEVRA 为准） |
 | qoder-cn-ide | 1.43.0 | https://qoder.cn | 已推送 AUR（2026-12-04 升级；断言同国际版；包内 name 仍为 QoderCN、desktopName 为 qoder-cn-ide.desktop） |
 | qoderwake-bin | 1.2.31 | https://qoder.com/ | 已推送 AUR（2026-12-10 升级；区域断言 x86_64 1 命中，region 为 global；保留 INTL 角标） |
 | qoderwake-cn-bin | 1.3.0_cn | https://qoder.cn | 已推送 AUR（2026-12-10 升级；区域断言 x86_64 1 命中，region 为 cn；保留 CN 角标） |
-| mimo-desktop-bin | 26.1201.11135 | https://mimo.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级；探测与文件名改以官方 manifest 的 `linux-x64-deb` 条目为准，文件名必带 `.10001` 构建号；新增 control Version 与载荷路径断言；envguard 降级为兜底） |
-| mimo-desktop-intl-bin | 26.1201.11135 | https://mimo-ai.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级，x86_64；manifest 的 `mimodesktopai` 渠道 + `.10001` 文件名；INTL 角标，可与国内版并存） |
-| zcode-intl-bin | 4.2.0_11320 | https://zcode.z.ai/ | 已推送 AUR（2026-12-10 升级：asar 只保留 Z.ai 全球登录源；INTL 角标；语言跟随系统） |
-| zcode-cn-bin | 4.2.0_11320 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-10 升级：asar 只保留 BigModel 登录源；CN 角标；语言跟随系统） |
-| zcode-zai-cn-bin | 4.2.0_11320 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-10 升级：asar 只保留 Z.ai (CN) 登录源；ZCN 角标；独立 /opt 与数据目录） |
-| gw2api-bin | 4.34.1 | https://github.com/zexadev/gemini-web2api-go | 已推送 AUR（2026-12-04 升级；打包方式不变） |
+| mimo-desktop-bin | 26.1209.91715 | https://mimo.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级；探测与文件名改以官方 manifest 的 `linux-x64-deb` 条目为准，文件名必带 `.10001` 构建号；新增 control Version 与载荷路径断言；envguard 降级为兜底） |
+| mimo-desktop-intl-bin | 26.1209.91715 | https://mimo-ai.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级，x86_64；manifest 的 `mimodesktopai` 渠道 + `.10001` 文件名；INTL 角标，可与国内版并存） |
+| zcode-intl-bin | 4.2.1_11467 | https://zcode.z.ai/ | 已推送 AUR（2026-12-10 升级：asar 只保留 Z.ai 全球登录源；INTL 角标；语言跟随系统） |
+| zcode-cn-bin | 4.2.1_11467 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-10 升级：asar 只保留 BigModel 登录源；CN 角标；语言跟随系统） |
+| zcode-zai-cn-bin | 4.2.1_11467 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-10 升级：asar 只保留 Z.ai (CN) 登录源；ZCN 角标；独立 /opt 与数据目录） |
+| gw2api-bin | 4.37.0 | https://github.com/zexadev/gemini-web2api-go | 已推送 AUR（2026-12-04 升级；打包方式不变） |
 | apifox-appimage-bin | 2.8.55 | https://apifox.com/ | 已推送 AUR（2026-11-18；官方 Linux AppImage 重打包，自带 Electron 37。AUR 的 `apifox-bin` 归他人所有，故用此名） |
 | kettu-appimage-bin | 0.1.65 | https://github.com/KettuAI/Kettu | 已推送 AUR（2026-12-12 新增；官方 Linux AppImage 重打包，x86_64 + aarch64 均校验 sha256 并解包核对载荷，x86_64 已构建复核；自带 Electron 44.9.2 及与其 ABI 匹配的 Linux 原生模块（node-pty/agent-device/serve-sim）与 helper（kettu-browser-host、kettu-mcp-bridge、cua-driver）；应用从 PATH 调 `node` 跑包式 agent/MCP，故硬依赖 nodejs；desktop 改走 `/usr/bin/kettu` 并安装 setuid chrome-sandbox（AppImage 原本只能加 `--no-sandbox`）；自更新在无 `$APPIMAGE` 时自动停用，更新走 pacman；AUR 的 `kettu-bin` 归他人所有且依赖系统 electron44，故用此名；0.1.65-2 修复 `/usr/lib/kettu` 被装成 0700 导致普通用户不可执行、GLib 拒绝加载 desktop、GNOME 不显示的问题） |
 | kilo-desktop-bin | 1.0.2.20261211 | https://kilo.ai | 已推送 AUR（2026-12-12 升级；上游在固定 `latest` 地址上重建了 deb，control Version 1.0.1→1.0.2（Last-Modified 2026-12-11），旧哈希导致 AUR 安装必然失败；Electron 45.6.1→45.7.0，Chromium 156.0.8078.129 未变，原生模块仍同源打包；载荷新增 resources/{bridge,kilo-plugin,notebook,runtimed,terminal}，其余布局不变） |
@@ -33,8 +33,8 @@
 | workbuddy-intl-agent | 5.12.4.46031840_59e2205b | https://www.workbuddy.ai | 已推送 AUR（2026-12-10 升级：payload 5.12.4 + 归档布局适配 + 内置 Node 22.23.4 替换运行时（同国内版）；IM 后端补丁的幂等性断言与 Wayland 快捷键防护、GPU/IME 启动参数、workbuddy-ai 深链均保留；2026-12-05 pkgrel 2：快捷键守卫改为代码级补丁，Wayland 下跳过仍为默认值 Shift+Alt+W 的注册，消除 GNOME “Add Keyboard Shortcuts” 弹窗；2026-12-06 pkgrel 3：同一守卫覆盖截图默认快捷键 Alt+Ctrl+A，该值由渲染进程启动时无条件下发） |
 | kimi-work-bin | 3.2.30 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-12-04 升级，x86_64；启动命令 kimi-work；daimon 去 devDependencies 的前置/后置断言仍在）；LEGACY：不锁定区域，建议改用 kimi-work-intl-bin / kimi-work-cn-bin |
 | minimax-code-bin | 0.8.8 | https://agent.minimax.cn/download | 已推送 AUR（2026-12-10 升级，x86_64；better-sqlite3 12.11.1、cua-driver 0.47.9 等 optional 依赖与上游一致，未变） |
-| kimi-code-intl-bin | 1.7.0 | https://code.kimi.ai/ | 已推送 AUR（2026-12-10 升级；x86_64；deb 为自带 Electron 的完整桌面包（约 112 MB），布局仍为 /opt/Kimi Code；区域固定 global；与国内版 deb 字节相同，共用同一 sha256） |
-| kimi-code-cn-bin | 1.7.0 | https://code.kimi.com/ | 已推送 AUR（2026-12-10 升级；x86_64；区域固定 mainland-cn；自定义协议补丁适配 1.7.0 的 `protocol!==` 判定，只在做 protocol 判定的文件生效 |
+| kimi-code-intl-bin | 1.7.1 | https://code.kimi.ai/ | 已推送 AUR（2026-12-10 升级；x86_64；deb 为自带 Electron 的完整桌面包（约 112 MB），布局仍为 /opt/Kimi Code；区域固定 global；与国内版 deb 字节相同，共用同一 sha256） |
+| kimi-code-cn-bin | 1.7.1 | https://code.kimi.com/ | 已推送 AUR（2026-12-10 升级；x86_64；区域固定 mainland-cn；自定义协议补丁适配 1.7.0 的 `protocol!==` 判定，只在做 protocol 判定的文件生效 |
 | kimi-work-intl-bin | 3.2.30 | https://www.kimi.ai/products/kimi-work | 已推送 AUR（2026-12-04 升级：字符串表 id 重新反查（manual/lastEffective 25051/20286、resourcesPath 5584、".desktop" 11821），appId 改为字面量故 desktopName 补丁换锚点；区域固定 overseas） |
 | kimi-work-cn-bin | 3.2.30 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-12-04 升级：字符串表 id 同国际版重新反查；区域固定 china，区域字面量断言改为 2 处（上游已无自带 china 字面量）） |
 | minimax-code-intl-bin | 3.1.24 | https://code.minimax.io/ | 已推送 AUR（2026-12-10 升级，x86_64；区域补丁在原 exe 上实跑通，.env.local 断言指向 agent.minimax.io；Electron 42.11.16 未变） |
