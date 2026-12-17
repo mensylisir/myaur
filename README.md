@@ -7,7 +7,7 @@
 | 包名 | 版本 | 上游 | 状态 |
 |---|---|---|---|
 | tarobird | 1.9.0 | https://github.com/cloveric/tarobird | 已推送 AUR（2026-12-10 新增；上游无 Linux 桌面端，仅 headless Host + 自带 Web 客户端；以官方 tgz 为源，构建期按 npm-shrinkwrap 安装依赖：sqlite3 原生编译、node-pty 用预编译；安装到 `/usr/lib/tarobird`，提供 `tarobot`/`tarobird`；构建时校验 sqlite3 与 node-pty 可加载；1.9.0-3 修复构建 umask 泄漏造成的 0600/0700 权限（`tarobot` 直接 EACCES），并新增 `TaroBird` 桌面图标（256px）：点击由 `tarobird-launch` 确保 host 运行、生成一次性浏览器配对链接并用默认浏览器打开，配对码仍需在终端 `tarobot devices approve` 确认） |
-| antumi-bin | 0.23.0 | https://github.com/flyhero/antumi | 已推送 AUR（2026-12-10 新增；官方 Linux deb 重打包，x86_64；Electron 44.4.3；上游只带 1024 图标，构建时生成 16–1024 全套；desktop 走 `/usr/bin/antumi` 并加 `--ozone-platform-hint=auto --enable-wayland-ime`；随包安装 v0.23.0 tag 的 Apache-2.0 LICENSE） |
+| antumi-bin | 0.23.2 | https://github.com/flyhero/antumi | 已推送 AUR（2026-12-10 新增；官方 Linux deb 重打包，x86_64；Electron 44.4.3；上游只带 1024 图标，构建时生成 16–1024 全套；desktop 走 `/usr/bin/antumi` 并加 `--ozone-platform-hint=auto --enable-wayland-ime`；随包安装 v0.23.0 tag 的 Apache-2.0 LICENSE） |
 | croli-bin | 0.0.24 | https://croli.net/ | 已推送 AUR（2026-12-10 新增；官方 Linux deb 重打包，x86_64 + aarch64 均校验 sha256，x86_64 已构建复核；Electron 44；桌面入口改走 `/usr/bin/croli` 并加 `--ozone-platform-hint=auto --enable-wayland-ime`；上游无许可证文本，按专有处理；CLI 工具不暴露到 PATH） |
 | qoder-agent | 0.6.8 | https://qoder.com/ | 已推送 AUR（2026-12-10 升级；Electron 43.8.4、asar package.json 版本与 desktop Exec 断言通过；sharp-libvips 仍为 8.17.3） |
 | qoder-cn-agent | 0.6.8 | https://qoder.cn | 已推送 AUR（2026-12-10 升级；断言同国际版；上游 CN 图标自带折角标记，不额外加角标） |
@@ -22,7 +22,7 @@
 | zcode-zai-cn-bin | 4.2.1_11467 | https://zcode.z.ai/cn | 已推送 AUR（2026-12-10 升级：asar 只保留 Z.ai (CN) 登录源；ZCN 角标；独立 /opt 与数据目录） |
 | gw2api-bin | 4.37.0 | https://github.com/zexadev/gemini-web2api-go | 已推送 AUR（2026-12-04 升级；打包方式不变） |
 | apifox-appimage-bin | 2.8.55 | https://apifox.com/ | 已推送 AUR（2026-11-18；官方 Linux AppImage 重打包，自带 Electron 37。AUR 的 `apifox-bin` 归他人所有，故用此名） |
-| kettu-appimage-bin | 0.1.65 | https://github.com/KettuAI/Kettu | 已推送 AUR（2026-12-12 新增；官方 Linux AppImage 重打包，x86_64 + aarch64 均校验 sha256 并解包核对载荷，x86_64 已构建复核；自带 Electron 44.9.2 及与其 ABI 匹配的 Linux 原生模块（node-pty/agent-device/serve-sim）与 helper（kettu-browser-host、kettu-mcp-bridge、cua-driver）；应用从 PATH 调 `node` 跑包式 agent/MCP，故硬依赖 nodejs；desktop 改走 `/usr/bin/kettu` 并安装 setuid chrome-sandbox（AppImage 原本只能加 `--no-sandbox`）；自更新在无 `$APPIMAGE` 时自动停用，更新走 pacman；AUR 的 `kettu-bin` 归他人所有且依赖系统 electron44，故用此名；0.1.65-2 修复 `/usr/lib/kettu` 被装成 0700 导致普通用户不可执行、GLib 拒绝加载 desktop、GNOME 不显示的问题） |
+| kettu-appimage-bin | 0.1.82 | https://github.com/KettuAI/Kettu | 已推送 AUR（2026-12-12 新增；官方 Linux AppImage 重打包，x86_64 + aarch64 均校验 sha256 并解包核对载荷，x86_64 已构建复核；自带 Electron 44.9.2 及与其 ABI 匹配的 Linux 原生模块（node-pty/agent-device/serve-sim）与 helper（kettu-browser-host、kettu-mcp-bridge、cua-driver）；应用从 PATH 调 `node` 跑包式 agent/MCP，故硬依赖 nodejs；desktop 改走 `/usr/bin/kettu` 并安装 setuid chrome-sandbox（AppImage 原本只能加 `--no-sandbox`）；自更新在无 `$APPIMAGE` 时自动停用，更新走 pacman；AUR 的 `kettu-bin` 归他人所有且依赖系统 electron44，故用此名；0.1.65-2 修复 `/usr/lib/kettu` 被装成 0700 导致普通用户不可执行、GLib 拒绝加载 desktop、GNOME 不显示的问题） |
 | kilo-desktop-bin | 1.0.2.20261211 | https://kilo.ai | 已推送 AUR（2026-12-12 升级；上游在固定 `latest` 地址上重建了 deb，control Version 1.0.1→1.0.2（Last-Modified 2026-12-11），旧哈希导致 AUR 安装必然失败；Electron 45.6.1→45.7.0，Chromium 156.0.8078.129 未变，原生模块仍同源打包；载荷新增 resources/{bridge,kilo-plugin,notebook,runtimed,terminal}，其余布局不变） |
 | claudemom | 0.1.17 | https://github.com/BigPizzaV3/ClaudeMom | 已推送 AUR（2026-12-10 升级；launcher 路径、sherpa-onnx 1.13.8 静态库与 zstd/ring/sqlite3 链接参数不变，Cargo.lock 断言通过） |
 | catpaw-cn | 2026.1127.1736 | https://s3plus.meituan.net/catpaw-external-resources/ide/win32-x64/stable/ | 已推送 AUR（2026-12-10 升级；innoextract 解包，Electron 42.11.2 / Node 24.18.0 / Python 3.12.13 未变，CLI 更新到 1.2.0-beta.87；overlay 与 skill manifests 补丁均命中） |
@@ -40,8 +40,8 @@
 | minimax-code-intl-bin | 3.1.24 | https://code.minimax.io/ | 已推送 AUR（2026-12-10 升级，x86_64；区域补丁在原 exe 上实跑通，.env.local 断言指向 agent.minimax.io；Electron 42.11.16 未变） |
 | minimax-code-cn-bin | 3.1.24 | https://code.minimax.cn/ | 已推送 AUR（2026-12-10 升级，x86_64；断言 .env.local 指向 agent.minimax.cn；Electron 42.11.16 与依赖版本未变） |
 | appclone-bin | 1.1.2 | https://github.com/mensylisir/appclone | 已推送 AUR（2026-11-17） |
-| dumate-app-bin | 1.0.101 | https://www.dumate.cn/ | 已推送 AUR（2026-12-10 升级，x86_64；官方 deb 重打包，版本化 URL；与 AUR 已有 dumate-bin 功能相同） |
-| monkeyai-bin | 26.1209.1 | https://work.baizhi.cloud/ | 已推送 AUR（2026-12-10 升级；百智办公 / MonkeyAI 官方 Linux deb 重打包；deb control 版本与 pkgver 一致，中文名文件按 C.UTF-8 解包完整；x86_64 已构建复核，aarch64 仅校验 sha256） |
+| dumate-app-bin | 1.0.102 | https://www.dumate.cn/ | 已推送 AUR（2026-12-10 升级，x86_64；官方 deb 重打包，版本化 URL；与 AUR 已有 dumate-bin 功能相同） |
+| monkeyai-bin | 26.1217.1 | https://work.baizhi.cloud/ | 已推送 AUR（2026-12-10 升级；百智办公 / MonkeyAI 官方 Linux deb 重打包；deb control 版本与 pkgver 一致，中文名文件按 C.UTF-8 解包完整；x86_64 已构建复核，aarch64 仅校验 sha256） |
 | loomy-app-bin | 2.0.0 | https://loomy.xunfei.cn/ | 已推送 AUR（2026-12-13 pkgrel=2：修正镜像 release tag——2.0.0 的 tag 是 `Loomy2.0.0.0` 而非 `Loomy2.0.0`，旧 URL 404 导致无法安装；2026-12-11 升级：上游 2.0.0 去掉 app.asar 改用 resources/app 目录、可执行文件改为 Loomy、载荷约 65700 条目，相应调整清单/架构/版本断言与软链；StartupWMClass 保留上游 loomy-desktop-v2；不再强制 --no-sandbox，chrome-sandbox 按上游保持非 setuid；deb 仍夹带 Windows 专用 helper，惰性保留；x86_64 已构建核验，aarch64 仅校验 sha256 与载荷布局） |
 | vproxy-bin | 1.17.8 | https://github.com/mateo-ki/vproxy | 已推送 AUR（2026-12-17 新增；官方 Linux deb 重打包，x86_64；Rust + egui 代理工作台，单个 28MB 自包含二进制装到 `/usr/bin`，无 `/opt` 载荷、无需补丁；依赖按 deb 的 Depends 映射，libglvnd/wayland/libxcb/libxkbcommon/zlib 由 winit + wgpu 运行时 dlopen，`ldd` 只看得到 glibc/gcc-libs/libm；provides 与 conflicts 均为 `vproxy` + `vpn-parser`；MIT；上游无 aarch64 glibc 构建，aarch64 产物是 OpenWrt ipk） |
 
