@@ -631,6 +631,8 @@ PRODUCTS: tuple[tuple[str, str, Any], ...] = (
      lambda _cur: probe_github_release("KettuAI/Kettu")),
     ("tarobird", "TaroBird",
      lambda _cur: probe_github_release("cloveric/tarobird")),
+    ("vproxy-bin", "VProxy",
+     lambda _cur: probe_github_release("mateo-ki/vproxy")),
     ("dumate-app-bin", "百度 DuMate",
      lambda _cur: probe_deb_control(
          "https://dumate-app-public.cdn.bcebos.com/release-info/linux-artifacts/"
