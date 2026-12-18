@@ -37,8 +37,8 @@
 | kimi-code-cn-bin | 1.7.1 | https://code.kimi.com/ | 已推送 AUR（2026-12-10 升级；x86_64；区域固定 mainland-cn；自定义协议补丁适配 1.7.0 的 `protocol!==` 判定，只在做 protocol 判定的文件生效 |
 | kimi-work-intl-bin | 3.2.33 | https://www.kimi.ai/products/kimi-work | 已推送 AUR（2026-12-18 升级：区域种子改为锚定“const state=X(dec)(); 再连续读两键”的唯一形态（纯 id 匹配在全文有 34 处），resourcesPath 改为从 "resourcesPath": process[dec(id)] 字面量解析解码器+id；3.2.33 删掉运行时 app.setDesktopName 覆盖且不再自带 overseas 字面量，断言改为 package.json 的 desktopName 与 ≥2 处 return；区域固定 overseas） |
 | kimi-work-cn-bin | 3.2.33 | https://www.kimi.com/products/kimi-work | 已推送 AUR（2026-12-18 升级：补丁脚本与国际版相同（区域种子、resourcesPath 锚点、desktopName 断言均同改）；区域固定 china，补丁后 return "china" 为 3 处） |
-| minimax-code-intl-bin | 3.1.24 | https://code.minimax.io/ | 已推送 AUR（2026-12-10 升级，x86_64；区域补丁在原 exe 上实跑通，.env.local 断言指向 agent.minimax.io；Electron 42.11.16 未变） |
-| minimax-code-cn-bin | 3.1.24 | https://code.minimax.cn/ | 已推送 AUR（2026-12-10 升级，x86_64；断言 .env.local 指向 agent.minimax.cn；Electron 42.11.16 与依赖版本未变） |
+| minimax-code-intl-bin | 3.1.27 | https://code.minimax.io/ | 已推送 AUR（2026-12-18 升级，x86_64；上游仍只发布 windows/macOS 安装包；app-64.7z 为 LZMA2+BCJ2，7-Zip 26.06 多线程解压会在 app.asar 上 CRC 失败并输出截断文件，改为 -mmt=1 并检查退出码；.env.local 不再含 agent 端点，intl 断言改查 code.minimax.io；3.1.27 的 webpack id 58291 已被平台常量模块复用，只有存在 a1 导出时才按旧区域模块处理，并新增全文 REGION:"cn" 残留断言；Electron 42.11.16 未变） |
+| minimax-code-cn-bin | 3.1.27 | https://code.minimax.cn/ | 已推送 AUR（2026-12-18 升级，x86_64；与 intl 同改 BCJ2 单线程解压；.env.local 断言改为 NEXT_PUBLIC_DOMAIN_URL=code.minimax.cn（上游不再列 agent 端点）；Electron 42.11.16 与原生依赖版本未变） |
 | appclone-bin | 1.1.2 | https://github.com/mensylisir/appclone | 已推送 AUR（2026-11-17） |
 | dumate-app-bin | 1.0.102 | https://www.dumate.cn/ | 已推送 AUR（2026-12-10 升级，x86_64；官方 deb 重打包，版本化 URL；与 AUR 已有 dumate-bin 功能相同） |
 | monkeyai-bin | 26.1217.1 | https://work.baizhi.cloud/ | 已推送 AUR（2026-12-10 升级；百智办公 / MonkeyAI 官方 Linux deb 重打包；deb control 版本与 pkgver 一致，中文名文件按 C.UTF-8 解包完整；x86_64 已构建复核，aarch64 仅校验 sha256） |
