@@ -11,8 +11,8 @@
 | croli-bin | 0.0.24 | https://croli.net/ | 已推送 AUR（2026-12-10 新增；官方 Linux deb 重打包，x86_64 + aarch64 均校验 sha256，x86_64 已构建复核；Electron 44；桌面入口改走 `/usr/bin/croli` 并加 `--ozone-platform-hint=auto --enable-wayland-ime`；上游无许可证文本，按专有处理；CLI 工具不暴露到 PATH） |
 | qoder-agent | 0.6.9 | https://qoder.com/ | 已推送 AUR（2026-12-10 升级；Electron 43.8.4、asar package.json 版本与 desktop Exec 断言通过；sharp-libvips 仍为 8.17.3） |
 | qoder-cn-agent | 0.6.9 | https://qoder.cn | 已推送 AUR（2026-12-10 升级；断言同国际版；上游 CN 图标自带折角标记，不额外加角标） |
-| qoder-ide | 1.43.0 | https://qoder.com/ | 已推送 AUR（2026-12-04 升级；Electron 42；featureFlags 仍为单 version 条目且等于 pkgver；探测以 `release/latest` RPM 的 NEVRA 为准） |
-| qoder-cn-ide | 1.43.0 | https://qoder.cn | 已推送 AUR（2026-12-04 升级；断言同国际版；包内 name 仍为 QoderCN、desktopName 为 qoder-cn-ide.desktop） |
+| qoder-ide | 1.45.0 | https://qoder.com/ | 已推送 AUR（2026-12-18 升级；Electron 42；featureFlags 仍为单 version 条目且等于 pkgver；RPM 内图标替换为带 INTL 角标的 512px 版本（原文件实为 1024px）） |
+| qoder-cn-ide | 1.45.0 | https://qoder.cn | 已推送 AUR（2026-12-18 升级；断言同国际版；包内 name 仍为 QoderCN、desktopName 为 qoder-cn-ide.desktop；图标为带 CN 角标的 512px 版本） |
 | qoderwake-bin | 1.3.4 | https://qoder.com/ | 已推送 AUR（2026-12-10 升级；区域断言 x86_64 1 命中，region 为 global；保留 INTL 角标） |
 | qoderwake-cn-bin | 1.3.4_cn | https://qoder.cn | 已推送 AUR（2026-12-10 升级；区域断言 x86_64 1 命中，region 为 cn；保留 CN 角标） |
 | mimo-desktop-bin | 26.1209.91715 | https://mimo.xiaomimimo.com/desktop/ | 已推送 AUR（2026-12-02 升级；探测与文件名改以官方 manifest 的 `linux-x64-deb` 条目为准，文件名必带 `.10001` 构建号；新增 control Version 与载荷路径断言；envguard 降级为兜底） |
