@@ -6,7 +6,7 @@
 
 | 包名 | 版本 | 上游 | 状态 |
 |---|---|---|---|
-| tarobird | 1.11.5 | https://github.com/cloveric/tarobird | 已推送 AUR（2026-12-18 升级；上游无 Linux 桌面端，仅 headless Host + 自带 Web 客户端；以官方 tgz 为源（sha256 与 release 的 SHA256SUMS 一致），构建期按 npm-shrinkwrap 安装依赖：sqlite3 6.0.1 原生编译、node-pty 1.2.0-beta.6 预编译；安装到 `/usr/lib/tarobird`，提供 `tarobot`/`tarobird`；构建时校验 sqlite3 与 node-pty 可加载；1.9.0-3 修复构建 umask 泄漏造成的 0600/0700 权限（`tarobot` 直接 EACCES），并新增 `TaroBird` 桌面图标（256px）：点击由 `tarobird-launch` 确保 host 运行、生成一次性浏览器配对链接并用默认浏览器打开，配对码仍需在终端 `tarobot devices approve` 确认） |
+| tarobird | 1.11.6 | https://github.com/cloveric/tarobird | 已推送 AUR（2026-12-18 升级到 1.11.6；上游无 Linux 桌面端，仅 headless Host + 自带 Web 客户端；以官方 tgz 为源（sha256 与 release 的 SHA256SUMS 一致），构建期按 npm-shrinkwrap 安装依赖：sqlite3 6.0.1 原生编译、node-pty 1.2.0-beta.6 预编译；安装到 `/usr/lib/tarobird`，提供 `tarobot`/`tarobird`；构建时校验 sqlite3 与 node-pty 可加载；1.9.0-3 修复构建 umask 泄漏造成的 0600/0700 权限（`tarobot` 直接 EACCES），并新增 `TaroBird` 桌面图标（256px）：点击由 `tarobird-launch` 确保 host 运行、生成一次性浏览器配对链接并用默认浏览器打开，配对码仍需在终端 `tarobot devices approve` 确认） |
 | antumi-bin | 0.23.2 | https://github.com/flyhero/antumi | 已推送 AUR（2026-12-10 新增；官方 Linux deb 重打包，x86_64；Electron 44.4.3；上游只带 1024 图标，构建时生成 16–1024 全套；desktop 走 `/usr/bin/antumi` 并加 `--ozone-platform-hint=auto --enable-wayland-ime`；随包安装 v0.23.0 tag 的 Apache-2.0 LICENSE） |
 | croli-bin | 0.0.24 | https://croli.net/ | 已推送 AUR（2026-12-10 新增；官方 Linux deb 重打包，x86_64 + aarch64 均校验 sha256，x86_64 已构建复核；Electron 44；桌面入口改走 `/usr/bin/croli` 并加 `--ozone-platform-hint=auto --enable-wayland-ime`；上游无许可证文本，按专有处理；CLI 工具不暴露到 PATH） |
 | qoder-agent | 0.6.9 | https://qoder.com/ | 已推送 AUR（2026-12-10 升级；Electron 43.8.4、asar package.json 版本与 desktop Exec 断言通过；sharp-libvips 仍为 8.17.3） |
@@ -45,7 +45,9 @@
 | loomy-app-bin | 2.0.0 | https://loomy.xunfei.cn/ | 已推送 AUR（2026-12-13 pkgrel=2：修正镜像 release tag——2.0.0 的 tag 是 `Loomy2.0.0.0` 而非 `Loomy2.0.0`，旧 URL 404 导致无法安装；2026-12-11 升级：上游 2.0.0 去掉 app.asar 改用 resources/app 目录、可执行文件改为 Loomy、载荷约 65700 条目，相应调整清单/架构/版本断言与软链；StartupWMClass 保留上游 loomy-desktop-v2；不再强制 --no-sandbox，chrome-sandbox 按上游保持非 setuid；deb 仍夹带 Windows 专用 helper，惰性保留；x86_64 已构建核验，aarch64 仅校验 sha256 与载荷布局） |
 | vproxy-bin | 1.17.8 | https://github.com/mateo-ki/vproxy | 已推送 AUR（2026-12-17 新增；官方 Linux deb 重打包，x86_64；Rust + egui 代理工作台，单个 28MB 自包含二进制装到 `/usr/bin`，无 `/opt` 载荷、无需补丁；依赖按 deb 的 Depends 映射，libglvnd/wayland/libxcb/libxkbcommon/zlib 由 winit + wgpu 运行时 dlopen，`ldd` 只看得到 glibc/gcc-libs/libm；provides 与 conflicts 均为 `vproxy` + `vpn-parser`；MIT；上游无 aarch64 glibc 构建，aarch64 产物是 OpenWrt ipk） |
 
-2026-12-11 的图标打包修改处于源码待验状态，尚未发布：MiMo、ZCode、MiniMax、CatPaw、Qoder Agent／IDE／Wake、Kimi Code／Work、Trae 的国内／国际共21包已接入192张确认PNG，`pkgver`保持、`pkgrel`为2。21份PKGBUILD的`bash -n`通过；测试机既有无网络Arch隔离环境用makepkg 7.1.0执行`makepkg --printsrcinfo`，21份元数据已回收、源图真实SHA256／BLAKE2一致。独立标准和对抗审查逐包APPROVED，无未关闭finding。完整`makepkg -f`、clean chroot、namcap、安装运行及并装尚未执行，按烟岚任务的统一验收安排后验；上表历史发布状态不代表这次pkgrel 2已发布。未创建commit或推送。
+2026-12-11 的21包192张确认图标源码与元数据检查属于当时固定输入的证据。2026-12-18按当前版本复核并恢复Qoder四包的图标打包回归：两个Agent 0.6.9保留的18PNG重新纳入source/SHA，两个IDE 1.45.0恢复其余16PNG与九档hicolor；保留512 pixmaps、当前载荷／依赖／启动与版本断言，四包仅pkgrel 1→2。四份Bash语法、原36PNG摘要／文件头、原安装块与当前源码精确逆转换通过；当前21包192确认PNG的source／SHA全部匹配。测试机Ubuntu宿主上的既有Arch私有根以makepkg 7.1.0执行四份`makepkg --printsrcinfo`，原输入保持，四份.SRCINFO已回收；独立标准／对抗方案及最终源码审查APPROVED，只覆盖源码／文件和元数据。
+
+完整构建仍待：同一隔离根内原`qoderwake-bin 1.3.4-2`执行`makepkg -f`因缺少python退出8，`namcap PKGBUILD`、`extra-x86_64-build --help`、`makechrootpkg --help`均command not found／127；未使用跳过依赖或检查的参数。Arch私有根不更改Ubuntu26.04.1宿主，原256／224／192MiB、零swap、两PSI与NO_GI保护保持。四个Qoder包的完整makepkg、clean chroot、namcap产物检查、安装／并装与运行尚未通过；本次改动未commit、推送或发布。上表历史发布状态不表示这四包当前pkgrel 2已发布。证据保存在`/var/tmp/yanlan-aur-preflight.20261218.2217j9s2`。
 
 ## 打赏
 
