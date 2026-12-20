@@ -522,6 +522,28 @@ def probe_github_release(repo: str) -> Probe:
     )
 
 
+def probe_facade_framework() -> Probe:
+    """Facade Code 用一个仓库发布两条互不相关的线：`extension/<ver>` 是
+    VS Code 扩展（.vsix），`framework/<ver>` 才是 Linux 上可执行的 CLI 与
+    MCP server。releases/latest 永远落在扩展线上，所以框架版本必须从 tag
+    里挑，且两条线的版本号各自独立（0.1.7 与 0.1.1 同时存在）。
+    """
+    releases = http_json(
+        "https://api.github.com/repos/y5ez3g/facadecode/releases?per_page=100"
+    )
+    best: tuple[str, str] | None = None
+    for release in releases:
+        match = re.match(r"framework/(\d+(?:\.\d+)*)$", release.get("tag_name", ""))
+        if not match:
+            continue
+        version = match.group(1)
+        if best is None or version_key(version) > version_key(best[0]):
+            best = (version, release.get("html_url") or "")
+    if best is None:
+        raise ValueError("no framework/<version> release found")
+    return Probe(version=best[0], url=best[1])
+
+
 def probe_github_tags(repo: str) -> Probe:
     """Latest version tag; for repos that tag releases without publishing them."""
     tags = http_json(f"https://api.github.com/repos/{repo}/tags?per_page=30")
@@ -589,6 +611,8 @@ PRODUCTS: tuple[tuple[str, str, Any], ...] = (
      lambda _cur: probe_zcode_deb(ZCODE_CN_DOWNLOAD_PAGE)),
     ("gw2api-bin", "gemini-web2api-go",
      lambda _cur: probe_github_release("zexadev/gemini-web2api-go")),
+    ("facadecode-bin", "Facade Code（Framework）",
+     lambda _cur: probe_facade_framework()),
     ("apifox-appimage-bin", "Apifox",
      lambda _cur: probe_apifox()),
     ("kilo-desktop-bin", "Kilo Desktop",
