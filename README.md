@@ -45,6 +45,7 @@
 | loomy-app-bin | 2.0.0 | https://loomy.xunfei.cn/ | 已推送 AUR（2026-12-20 已核对：上游 Windows 侧到 2.0.2，但镜像仓库 `kota-rina3/hokeshi` 最新仍为 `Loomy2.0.0.0`，`Loomy2.0.2.0`/`Loomy2.0.2` 两种 tag 与官网 linux 入口全部 404，Linux deb 未跟进，暂不升级；2026-12-13 pkgrel=2：修正镜像 release tag——2.0.0 的 tag 是 `Loomy2.0.0.0` 而非 `Loomy2.0.0`，旧 URL 404 导致无法安装；2026-12-11 升级：上游 2.0.0 去掉 app.asar 改用 resources/app 目录、可执行文件改为 Loomy、载荷约 65700 条目，相应调整清单/架构/版本断言与软链；StartupWMClass 保留上游 loomy-desktop-v2；不再强制 --no-sandbox，chrome-sandbox 按上游保持非 setuid；deb 仍夹带 Windows 专用 helper，惰性保留；x86_64 已构建核验，aarch64 仅校验 sha256 与载荷布局） |
 | vproxy-bin | 1.17.21 | https://github.com/mateo-ki/vproxy | 已推送 AUR（2026-12-25 1.17.21；单二进制自包含布局不变。原有说明：2026-12-17 新增；官方 Linux deb 重打包，x86_64；Rust + egui 代理工作台，单个 28MB 自包含二进制装到 `/usr/bin`，无 `/opt` 载荷、无需补丁；依赖按 deb 的 Depends 映射，libglvnd/wayland/libxcb/libxkbcommon/zlib 由 winit + wgpu 运行时 dlopen，`ldd` 只看得到 glibc/gcc-libs/libm；provides 与 conflicts 均为 `vproxy` + `vpn-parser`；MIT；上游无 aarch64 glibc 构建，aarch64 产物是 OpenWrt ipk） |
 | facadecode-bin | 0.1.1 | https://github.com/y5ez3g/facadecode | 已推送 AUR（2026-12-20 新增，同日 pkgrel=2 补 `checkdepends=('file')`——check() 用 `file` 断言 static-pie；MIT；上游同一仓库有两条独立发布线，只打包 `framework/<ver>` 的 Linux 产物：`facade` 与 `facade-mcp` 两个 static-pie 二进制装到 `/usr/bin`；x86_64 + aarch64 双架构 sha256 与 release 附件 SHA256SUMS 逐行核对一致；x86_64 已 `makepkg` 构建（含 `check()`：`facade --version` 与静态链接断言）并解包复核；扩展线 `.vsix` 不打包，扩展请走 VS Code Marketplace / Open VSX；不采用上游 `install.sh` 的 `~/.local/share/facade` 布局，`facade upgrade` 会往用户目录自更新，升级请走 pacman） |
+| freecode-desktop-bin | 0.1.0.rc2046 | https://freecode.sh/ | 已推送 AUR（2026-12-30 新建：上游直接发布 Arch 包 `pkg.tar.zst`（x86_64，无 aarch64），本包用 `noextract` + `bsdtar` 解出 `/opt/freecode`、`/usr/bin/freecode` 与 desktop 项后重打包，并显式保持 `chrome-sandbox` 的 4755；`provides`/`conflicts` 上游包名 `freecode-desktop`；产物内核验 Electron 44.9.3、app.asar、desktop 的 Exec/Icon 均指向包内文件，依赖用 `pacman -T` 全满足，二进制可启动）。 |
 
 2026-12-11 的21包192张确认图标源码与元数据检查属于当时固定输入的证据。2026-12-18按当前版本复核并恢复Qoder四包的图标打包回归：两个Agent 0.6.9保留的18PNG重新纳入source/SHA，两个IDE 1.45.0恢复其余16PNG与九档hicolor；保留512 pixmaps、当前载荷／依赖／启动与版本断言，四包仅pkgrel 1→2。四份Bash语法、原36PNG摘要／文件头、原安装块与当前源码精确逆转换通过；当前21包192确认PNG的source／SHA全部匹配。测试机Ubuntu宿主上的既有Arch私有根以makepkg 7.1.0执行四份`makepkg --printsrcinfo`，原输入保持，四份.SRCINFO已回收；独立标准／对抗方案及最终源码审查APPROVED，只覆盖源码／文件和元数据。
 
@@ -98,6 +99,7 @@ SMTP_PASS=<QQ 邮箱授权码> python3 scripts/check-upstream-updates.py --mail
 | monkeyai-bin | 官方 electron-builder `latest-linux.yml`（优先取 deb，`release.monkeycode-ai.com`） |
 | loomy-app-bin | 官网 `/api/download?platform=win` 重定向文件名（`Loomy-Setup-<ver>.exe`；站点无 Linux 入口，跟踪的是 Windows 版本，可能领先于镜像里的 deb） |
 | trae-ide / trae-cn-ide | 官方 icube 版本清单，取 Linux 构建号 |
+| freecode-desktop-bin | 官网 `/download/linux-x64` 的 302 Location 取 `v<release>`，再确认同一 release 目录下 `.pkg.tar.zst` 存在（官网只链 deb） |
 
 ## 邮件通知（GitHub Actions）
 

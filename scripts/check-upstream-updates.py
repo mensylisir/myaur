@@ -418,6 +418,50 @@ def probe_mimo_manifest(channel: str) -> Probe:
                  checksum=entry.get("sha256hash"))
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: N802
+        return None
+
+
+def http_redirect(url: str) -> str | None:
+    """Return the Location of a 3xx without following it."""
+    opener = urllib.request.build_opener(_NoRedirect)
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        opener.open(req, timeout=TIMEOUT).close()
+    except urllib.error.HTTPError as exc:
+        if 300 <= exc.code < 400:
+            return exc.headers.get("Location")
+        raise
+    return None
+
+
+def probe_freecode(_current: str) -> Probe:
+    """Freecode links the Linux build through a redirect to one release dir.
+
+    ``/download/linux-x64`` 302s to
+    ``.../releases/v0.1.0-rc.2046/freecode-desktop-0.1.0-rc.2046-linux-x64.deb``.
+    The site only advertises the deb, but the same directory also carries the
+    Arch package used here, so take the release from the redirect and verify
+    that ``.pkg.tar.zst`` exists for it.  There is no aarch64 build.
+    """
+    base = "https://freecode.sh/download/linux-x64"
+    location = http_redirect(base)
+    match = re.search(r"/v(\d+\.\d+\.\d+-rc\.\d+)/", location or "")
+    if not match:
+        return Probe(error=f"无法从 {base} 解析版本（Location={location!r}）")
+    release = match.group(1)
+    pkg_url = (
+        "https://releases.freecode.sh/native/desktop-linux/releases/"
+        f"v{release}/freecode-desktop-{release}-linux-x64.pkg.tar.zst"
+    )
+    try:
+        http_headers(pkg_url)
+    except Exception as exc:  # noqa: BLE001
+        return Probe(error=f"{release} 没有 Arch 包：{exc}")
+    return Probe(version=f"0.1.0.rc{release.rsplit('-rc.', 1)[1]}", url=pkg_url)
+
+
 def probe_deb_control(url: str) -> Probe:
     """Read the version from the control archive of a Debian package.
 
@@ -661,6 +705,7 @@ PRODUCTS: tuple[tuple[str, str, Any], ...] = (
      lambda _cur: probe_deb_control(
          "https://dumate-app-public.cdn.bcebos.com/release-info/linux-artifacts/"
          "Dumate-linux-amd64-latest.deb")),
+    ("freecode-desktop-bin", "Freecode 桌面版", probe_freecode),
 )
 
 
