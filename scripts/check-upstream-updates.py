@@ -566,6 +566,26 @@ def probe_github_release(repo: str) -> Probe:
     )
 
 
+def probe_github_asset(repo: str, pattern: str) -> Probe:
+    """只看带指定资产的最新发布，避免上游发版但漏发 Linux 产物时误报。
+
+    ``pattern`` 用 ``{version}`` 占位，例如 ``FengMotion-{version}-x86_64.AppImage``。
+    """
+    data = http_json(f"https://api.github.com/repos/{repo}/releases/latest")
+    version = str(data.get("tag_name", "")).lstrip("v")
+    names = [asset.get("name", "") for asset in data.get("assets", [])]
+    wanted = pattern.format(version=version)
+    if wanted not in names:
+        return Probe(error=f"{version} 缺少资产 {wanted}")
+    for asset in data.get("assets", []):
+        if asset.get("name") == wanted:
+            url = asset.get("browser_download_url")
+            break
+    else:  # pragma: no cover - 上面的循环必然命中
+        url = data.get("html_url")
+    return Probe(version=version, url=url)
+
+
 def probe_facade_framework() -> Probe:
     """Facade Code 用一个仓库发布两条互不相关的线：`extension/<ver>` 是
     VS Code 扩展（.vsix），`framework/<ver>` 才是 Linux 上可执行的 CLI 与
@@ -706,6 +726,9 @@ PRODUCTS: tuple[tuple[str, str, Any], ...] = (
          "https://dumate-app-public.cdn.bcebos.com/release-info/linux-artifacts/"
          "Dumate-linux-amd64-latest.deb")),
     ("freecode-desktop-bin", "Freecode 桌面版", probe_freecode),
+    ("fengmotion-appimage-bin", "FengMotion",
+     lambda _cur: probe_github_asset(
+         "LuFering/FengMotion", "FengMotion-{version}-x86_64.AppImage")),
 )
 
 
