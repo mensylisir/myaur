@@ -729,6 +729,9 @@ PRODUCTS: tuple[tuple[str, str, Any], ...] = (
     ("fengmotion-appimage-bin", "FengMotion",
      lambda _cur: probe_github_asset(
          "LuFering/FengMotion", "FengMotion-{version}-x86_64.AppImage")),
+    ("zed-markdown-bin", "Zed Markdown",
+     lambda _cur: probe_github_asset(
+         "bluishglc/zed-markdown", "ZedMarkdown-{version}-x86_64.tar.gz")),
 )
 
 
