@@ -48,6 +48,7 @@
 | freecode-desktop-bin | 0.1.0.rc2046 | https://freecode.sh/ | 已推送 AUR（2026-12-30 新建：上游直接发布 Arch 包 `pkg.tar.zst`（x86_64，无 aarch64），本包用 `noextract` + `bsdtar` 解出 `/opt/freecode`、`/usr/bin/freecode` 与 desktop 项后重打包，并显式保持 `chrome-sandbox` 的 4755；`provides`/`conflicts` 上游包名 `freecode-desktop`；产物内核验 Electron 44.9.3、app.asar、desktop 的 Exec/Icon 均指向包内文件，依赖用 `pacman -T` 全满足，二进制可启动）。 |
 | fengmotion-appimage-bin | 0.2.3 | https://github.com/LuFering/FengMotion | 已推送 AUR（2026-12-31 新建，pkgrel 2 修缺陷：`source=` 里 LICENSE 用了单引号，`${pkgver}` 未展开导致用户安装时 404，改为双引号并在空目录端到端验装。上游只发 x86_64 AppImage（无 aarch64），重打包到 `/usr/lib/fengmotion-desktop`；squashfs 的 0700 目录归一化为 a+rX，`Exec` 改指 `/usr/bin/fengmotion-desktop`，`chrome-sandbox` 设 4755；AppImage 自带 `resources/ffmpeg`（ffmpeg+ffprobe，51 MB）故不依赖系统 ffmpeg；构建期断言 `X-AppImage-Version` 与 app.asar 内 `"version": "0.2.3"`；产物核验 14 个 hicolor 图标、desktop 的 `StartupWMClass=FengMotion` 保留，二进制带与不带 `--no-sandbox` 均可正常启动）。 |
 | zed-markdown-bin | 0.8.0 | https://github.com/bluishglc/zed-markdown | 已推送 AUR（2027-01-01 新建：上游只发 Linux x86_64 tar.gz（mac/win 是 dmg/exe，无 aarch64），原样装到 `/opt/zed-markdown` 以保持 `bin/`+`lib/`+`libexec/` 相对结构，`readelf` 断言二进制仍带 `RPATH $ORIGIN/../lib`（丢失则启动即缺 lib），`/usr/bin/zed-markdown` 指向真身；desktop 的 TryExec/Exec/Icon/StartupWMClass 逐项断言；上游无 LICENSE（仅包内 licenses.md 主题许可），故 license=unknown。产物核验 ldd 无缺失、自带 libX11/libxkbcommon 从包内解析，空目录端到端构建通过）。 |
+| zedsecure-appimage-bin | 3.3.0 | https://github.com/CluvexStudio/ZedSecure | 已推送 AUR（2027-01-01 新建，双架构 AppImage 重打包：jpackage 自带 jlink runtime 在 `/opt/zedsecure/usr/lib/runtime`，保持 `usr/bin`+`usr/lib` 结构，`/usr/bin/zedsecure` 指向真身；squashfs 的 0700 归一化为 a+rX；desktop 用 AppImage 版（`StartupWMClass=zedsecure-ZedSecure`，deb 版没有），`Exec` 改写为 `/usr/bin/zedsecure %U`、`Icon=zedsecure` 装 512x512；构建期断言解出的 `usr/bin/ZedSecure` 架构与 `$CARCH` 一致、runtime/app/desktop/图标齐全；产物核验 launcher ldd 无缺失、自带 ComposeDesktop jar（含 ComposeNativeTray）。与 AUR 现有 `zedsecure-bin` 撞同路径，故 `conflicts=('zedsecure-bin')`；aarch64 只校验 sha256 与上游 digest 一致，未在 arm 机器实机构建）。 |
 
 2026-12-11 的21包192张确认图标源码与元数据检查属于当时固定输入的证据。2026-12-18按当前版本复核并恢复Qoder四包的图标打包回归：两个Agent 0.6.9保留的18PNG重新纳入source/SHA，两个IDE 1.45.0恢复其余16PNG与九档hicolor；保留512 pixmaps、当前载荷／依赖／启动与版本断言，四包仅pkgrel 1→2。四份Bash语法、原36PNG摘要／文件头、原安装块与当前源码精确逆转换通过；当前21包192确认PNG的source／SHA全部匹配。测试机Ubuntu宿主上的既有Arch私有根以makepkg 7.1.0执行四份`makepkg --printsrcinfo`，原输入保持，四份.SRCINFO已回收；独立标准／对抗方案及最终源码审查APPROVED，只覆盖源码／文件和元数据。
 
@@ -104,6 +105,7 @@ SMTP_PASS=<QQ 邮箱授权码> python3 scripts/check-upstream-updates.py --mail
 | freecode-desktop-bin | 官网 `/download/linux-x64` 的 302 Location 取 `v<release>`，再确认同一 release 目录下 `.pkg.tar.zst` 存在（官网只链 deb） |
 | fengmotion-appimage-bin | GitHub `releases/latest`，且必须包含 `FengMotion-<ver>-x86_64.AppImage` 资产（缺则报错，避免只有 mac/win 时误报） |
 | zed-markdown-bin | GitHub `releases/latest`，必须含 `ZedMarkdown-<ver>-x86_64.tar.gz` 资产 |
+| zedsecure-appimage-bin | GitHub `releases/latest`，必须同时含 `ZedSecure-<ver>-x86_64.AppImage` 与 `ZedSecure-<ver>-aarch64.AppImage` |
 
 ## 邮件通知（GitHub Actions）
 

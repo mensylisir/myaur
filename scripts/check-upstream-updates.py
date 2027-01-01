@@ -566,23 +566,25 @@ def probe_github_release(repo: str) -> Probe:
     )
 
 
-def probe_github_asset(repo: str, pattern: str) -> Probe:
+def probe_github_asset(repo: str, pattern) -> Probe:
     """只看带指定资产的最新发布，避免上游发版但漏发 Linux 产物时误报。
 
-    ``pattern`` 用 ``{version}`` 占位，例如 ``FengMotion-{version}-x86_64.AppImage``。
+    ``pattern`` 用 ``{version}`` 占位，例如 ``FengMotion-{version}-x86_64.AppImage``；
+    传字符串元组可要求多个架构的资产同时存在。
     """
     data = http_json(f"https://api.github.com/repos/{repo}/releases/latest")
     version = str(data.get("tag_name", "")).lstrip("v")
+    patterns = (pattern,) if isinstance(pattern, str) else tuple(pattern)
+    wanted = [item.format(version=version) for item in patterns]
     names = [asset.get("name", "") for asset in data.get("assets", [])]
-    wanted = pattern.format(version=version)
-    if wanted not in names:
-        return Probe(error=f"{version} 缺少资产 {wanted}")
+    missing = [name for name in wanted if name not in names]
+    if missing:
+        return Probe(error=f"{version} 缺少资产 {', '.join(missing)}")
+    url = data.get("html_url")
     for asset in data.get("assets", []):
-        if asset.get("name") == wanted:
+        if asset.get("name") == wanted[0]:
             url = asset.get("browser_download_url")
             break
-    else:  # pragma: no cover - 上面的循环必然命中
-        url = data.get("html_url")
     return Probe(version=version, url=url)
 
 
@@ -732,6 +734,11 @@ PRODUCTS: tuple[tuple[str, str, Any], ...] = (
     ("zed-markdown-bin", "Zed Markdown",
      lambda _cur: probe_github_asset(
          "bluishglc/zed-markdown", "ZedMarkdown-{version}-x86_64.tar.gz")),
+    ("zedsecure-appimage-bin", "ZedSecure",
+     lambda _cur: probe_github_asset(
+         "CluvexStudio/ZedSecure",
+         ("ZedSecure-{version}-x86_64.AppImage",
+          "ZedSecure-{version}-aarch64.AppImage"))),
 )
 
 
