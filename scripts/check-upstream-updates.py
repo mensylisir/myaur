@@ -642,6 +642,20 @@ def probe_trae(url: str) -> Probe:
     )
 
 
+def probe_zed(channel: str) -> Probe:
+    """Zed 只有「最新版产物的重定向」，没有只回版本的接口。
+
+    ``/api/releases/<channel>/latest/zed-linux-x86_64.tar.gz`` 会 307 到
+    ``github.com/zed-industries/zed/releases/download/v1.33.0/…``，预览通道则是
+    ``v1.34.0-pre``；版本号只能从这个 Location 里取。
+    """
+    url = f"https://zed.dev/api/releases/{channel}/latest/zed-linux-x86_64.tar.gz"
+    target = http_redirect(url) or ""
+    match = re.search(
+        r"/v([0-9]+(?:\.[0-9]+)+)(-pre)?/zed-linux-x86_64\.tar\.gz", target)
+    return Probe(version=match.group(1) if match else None, url=target or url)
+
+
 PRODUCTS: tuple[tuple[str, str, Any], ...] = (
     ("catpaw", "CatPaw 国际版", lambda cur: probe_catpaw("global-gateway.catpaw.com", cur)),
     ("catpaw-cn", "CatPaw 国内版", lambda cur: probe_catpaw("catx.nocode.cn", cur)),
@@ -734,6 +748,10 @@ PRODUCTS: tuple[tuple[str, str, Any], ...] = (
     ("zed-markdown-bin", "Zed Markdown",
      lambda _cur: probe_github_asset(
          "bluishglc/zed-markdown", "ZedMarkdown-{version}-x86_64.tar.gz")),
+    ("zed-linux-bin", "Zed（稳定通道）",
+     lambda _cur: probe_zed("stable")),
+    ("zed-linux-preview-bin", "Zed（预览通道）",
+     lambda _cur: probe_zed("preview")),
     ("zedsecure-appimage-bin", "ZedSecure",
      lambda _cur: probe_github_asset(
          "CluvexStudio/ZedSecure",
